@@ -1,0 +1,114 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../Models/task_model.dart';
+import '../widgets/task_list_widget.dart';
+
+class CompletedTasksScreen extends StatefulWidget {
+  const CompletedTasksScreen({super.key});
+
+  @override
+  State<CompletedTasksScreen> createState() => _CompletedTasksScreenState();
+}
+
+class _CompletedTasksScreenState extends State<CompletedTasksScreen> {
+  List<TaskModel> completedTasks = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    //this method will do some things before this page will build
+    // TODO: implement initState
+    super.initState();
+
+    _loadtasks();
+  }
+
+  void _loadtasks() async {
+    setState(() {
+      isLoading = true;
+    });
+    // await Future.delayed(Duration(seconds: 3));
+    final pref = await SharedPreferences.getInstance();
+
+    final taskJson = pref.getString("tasks");
+
+    if (taskJson != null) {
+      final decoded = jsonDecode(taskJson) as List<dynamic>;
+
+      setState(() {
+        completedTasks = decoded
+            .map((element) => TaskModel.fromjson(element))
+            .where((element) => element.isDone)
+            .toList();
+      });
+    }
+    setState(() {
+      isLoading = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsetsGeometry.all(18),
+            child: Text(
+              "Completed Tasks",
+              style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: isLoading
+                  ? Center(child: CircularProgressIndicator(color: Colors.white))
+                  : TaskListWidget(
+                tasks: completedTasks,
+                onTap: (value, index) async {
+                  setState(() {
+                    completedTasks[index!].isDone = value ?? false;
+                  });
+                  final pref = await SharedPreferences.getInstance();
+
+                  final updatedTask = completedTasks
+                      .map((element) => element.tojson())
+                      .toList();
+                  final allData = pref.getString("tasks");
+                  if (allData != null) {
+                    List<TaskModel> allDataList = (jsonDecode(allData) as List)
+                        .map((element) => TaskModel.fromjson(element))
+                        .toList();
+                    final newIndex = allDataList.indexWhere(
+                          (e) => e.id == completedTasks[index ?? 0].id,
+                    );
+                    allDataList[newIndex] = completedTasks[index];
+                    // pref.setString("tasks", jsonEncode(allDataList));
+                    await pref.setString(
+                      "tasks",
+                      jsonEncode(
+                        allDataList.map((e) => e.tojson()).toList(),
+                      ),
+                    );
+                    _loadtasks();
+                  }
+
+
+                  // pref.setString("tasks", jsonEncode(updatedTask));
+                  // _loadtasks();
+                },
+                emptyMassage: "No Task Found",
+              ),
+            ),
+          ),
+        ],
+      )
+
+    ;
+  }
+}

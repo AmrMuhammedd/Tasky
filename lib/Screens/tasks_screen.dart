@@ -1,0 +1,110 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:to_do_app/widgets/task_list_widget.dart';
+
+import '../Models/task_model.dart';
+
+class TasksScreen extends StatefulWidget {
+  const TasksScreen({super.key});
+
+  @override
+  State<TasksScreen> createState() => _TasksScreenState();
+}
+
+class _TasksScreenState extends State<TasksScreen> {
+  List<TaskModel> toDoTasks = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    //this method will do some things before this page will build
+    // TODO: implement initState
+    super.initState();
+
+    _loadtasks();
+  }
+
+  void _loadtasks() async {
+    setState(() {
+      isLoading = true;
+    });
+    // await Future.delayed(Duration(seconds: 3));
+    final pref = await SharedPreferences.getInstance();
+
+    final taskJson = pref.getString("tasks");
+
+    if (taskJson != null) {
+      final decoded = jsonDecode(taskJson) as List<dynamic>;
+
+      setState(() {
+        toDoTasks = decoded
+            .map((element) => TaskModel.fromjson(element))
+            .where((element) => !element.isDone)
+            .toList();
+      });
+    }
+    setState(() {
+      isLoading = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsGeometry.all(18),
+          child: Text(
+            "To Do Tasks",
+            style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: isLoading
+                ? Center(child: CircularProgressIndicator(color: Colors.white))
+                : TaskListWidget(
+                    tasks: toDoTasks,
+                    onTap: (value, index) async {
+                      setState(() {
+                        toDoTasks[index!].isDone = value ?? false;
+                      });
+                      final pref = await SharedPreferences.getInstance();
+
+                      // final updatedTask = tasks
+                      //     .map((element) => element.tojson())
+                      //     .toList();
+                      final allData = pref.getString("tasks");
+                      if (allData != null) {
+                        List<TaskModel> allDataList =
+                            (jsonDecode(allData) as List)
+                                .map((element) => TaskModel.fromjson(element))
+                                .toList();
+                        final newIndex = allDataList.indexWhere(
+                          (e) => e.id == toDoTasks[index ?? 0].id,
+                        );
+                        allDataList[newIndex] = toDoTasks[index];
+                        // pref.setString("tasks", jsonEncode(allDataList));
+                        await pref.setString(
+                          "tasks",
+                          jsonEncode(
+                            allDataList.map((e) => e.tojson()).toList(),
+                          ),
+                        );
+                        _loadtasks();
+                      }
+                      // pref.setString("tasks", jsonEncode(updatedTask));
+                      // _loadtasks();
+                    },
+                    emptyMassage: "No Task Found",
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+}
