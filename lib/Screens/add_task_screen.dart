@@ -3,9 +3,10 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:to_do_app/Models/task_model.dart';
 
+import '../core/services/preferences_manager.dart';
 import '../core/widgets/cutom_text_form_feild_screen.dart';
 
 class AddTask extends StatefulWidget {
@@ -104,17 +105,17 @@ class _AddTaskState extends State<AddTask> {
                 //  Spacer(),
                 ElevatedButton.icon(
                   icon: Icon(Icons.add),
-                 /* style: ElevatedButton.styleFrom(
+                  /* style: ElevatedButton.styleFrom(
                     backgroundColor: Color(0xff15B86C),
                     foregroundColor: Color(0xffFFFCFC),
                     //   minimumSize: const Size(double.infinity, 50),
                     fixedSize: Size(MediaQuery.of(context).size.width, 50),
                   ),*/
                   onPressed: () async {
-                  //  print("Button Pressed");
+                    //  print("Button Pressed");
 
                     if (_key.currentState?.validate() ?? false) {
-                    //  print("Validation Success");
+                      //  print("Validation Success");
 
                       TaskModel taskmodel = TaskModel(
                         taskName: taskNameController.text,
@@ -123,31 +124,30 @@ class _AddTaskState extends State<AddTask> {
                         isDone: false,
                       );
 
-                      final pref = await SharedPreferences.getInstance();
-
-                      final taskJson = pref.getString("tasks");
-                      // print("taskJson = $taskJson");
+                      // final pref = await SharedPreferences.getInstance();
+                      //
+                      // final taskJson = pref.getString("tasks");
+                      final taskJson = await PreferencesManager().getString(
+                        'tasks',
+                      );
 
                       List<dynamic> listsOfTasks = [];
 
                       if (taskJson != null) {
                         listsOfTasks = jsonDecode(taskJson);
                       }
-
-                      // print("Before Add : $listsOfTasks");
-
                       listsOfTasks.add(taskmodel.tojson());
-
-                      // print("After Add : $listsOfTasks");
-
                       String tasksEncoded = jsonEncode(listsOfTasks);
 
-                      await pref.setString("tasks", tasksEncoded);
+                      // await pref.setString("tasks", tasksEncoded);
+                      await PreferencesManager().setString(
+                        'tasks',
+                        tasksEncoded,
+                      );
 
-                    //  print("Saved Successfully");
                       Navigator.of(context).pop(true);
                     } else {
-                    //  print("Validation Failed");
+                      //  print("Validation Failed");
                     }
                   },
                   label: Text(

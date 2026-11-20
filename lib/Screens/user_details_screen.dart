@@ -1,9 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 
 import '../Models/task_model.dart';
+import '../core/services/preferences_manager.dart';
 import '../core/widgets/cutom_text_form_feild_screen.dart';
 
 class UserDetailsScreen extends StatefulWidget {
@@ -95,23 +96,32 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
                   onPressed: () async {
                     if (_key.currentState!.validate()) {
-                      final pref = await SharedPreferences.getInstance();
+                      /*  final pref = await SharedPreferences.getInstance();
 
-                      String? userName = pref.getString("username");
-                      print("Before : $userName");
+
+
                       await pref.setString("username", userNameController.text);
                       await pref.setString(
                         "motivation_quote",
                         motivationQuoteController.text,
                       );
+*/
+                      await PreferencesManager().setString(
+                        "username",
+                        userNameController.text,
+                      );
 
-                      userName = pref.getString("username");
-                      print("After : $userName");
+                      await PreferencesManager().setString(
+                        "motivation_quote",
+                        motivationQuoteController.text,
+                      );
+
+                      ;
                       Navigator.pop(context, true);
                     }
                   },
                   child: Text(
-                    "Save Changes",
+                    "Save Changes01",
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                   ),
                 ),

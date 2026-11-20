@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:to_do_app/Screens/user_details_screen.dart';
 import 'package:to_do_app/Screens/welcome_screen.dart';
+
+import '../core/services/preferences_manager.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -27,13 +29,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _loadData() async {
-    final pref = await SharedPreferences.getInstance();
+    // final pref = await SharedPreferences.getInstance();
 
     setState(() {
-      username = pref.getString("username");
+      // username = pref.getString("username");
+      username = PreferencesManager().getString('username');
+
+      /*
       motivationQuote =
           pref.getString("motivation_quote") ??
+          "One task at a time. One step closer.";*/
+      motivationQuote =
+          PreferencesManager().getString('motivation_quote') ??
           "One task at a time. One step closer.";
+
       isLoading = false;
     });
   }
@@ -176,10 +185,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ListTile(
                   onTap: () async {
                     /// TODO : Logout
-                    final pref = await SharedPreferences.getInstance();
-                    pref.remove("username");
-                    pref.remove("motivation_quote");
-                    pref.remove("tasks");
+                    //  ..0final pref = await SharedPreferences.getInstance();
+                    PreferencesManager().remove("username");
+                    PreferencesManager().remove("motivation_quote");
+                    PreferencesManager().remove("tasks");
+
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(

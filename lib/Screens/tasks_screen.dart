@@ -1,10 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:to_do_app/widgets/task_list_widget.dart';
 
 import '../Models/task_model.dart';
+import '../core/services/preferences_manager.dart';
 
 class TasksScreen extends StatefulWidget {
   const TasksScreen({super.key});
@@ -31,9 +32,10 @@ class _TasksScreenState extends State<TasksScreen> {
       isLoading = true;
     });
     // await Future.delayed(Duration(seconds: 3));
-    final pref = await SharedPreferences.getInstance();
+    /* final pref = await SharedPreferences.getInstance();
 
-    final taskJson = pref.getString("tasks");
+    final taskJson = pref.getString("tasks");*/
+    final taskJson = await PreferencesManager().getString('tasks');
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -73,12 +75,16 @@ class _TasksScreenState extends State<TasksScreen> {
                       setState(() {
                         toDoTasks[index!].isDone = value ?? false;
                       });
-                      final pref = await SharedPreferences.getInstance();
+                      /*  final pref = await SharedPreferences.getInstance();
 
                       // final updatedTask = tasks
                       //     .map((element) => element.tojson())
                       //     .toList();
-                      final allData = pref.getString("tasks");
+                      final allData = pref.getString("tasks");*/
+                      final allData = await PreferencesManager().getString(
+                        'tasks',
+                      );
+
                       if (allData != null) {
                         List<TaskModel> allDataList =
                             (jsonDecode(allData) as List)
@@ -89,12 +95,19 @@ class _TasksScreenState extends State<TasksScreen> {
                         );
                         allDataList[newIndex] = toDoTasks[index];
                         // pref.setString("tasks", jsonEncode(allDataList));
-                        await pref.setString(
+                        /*await pref.setString(
+                          "tasks",
+                          jsonEncode(
+                            allDataList.map((e) => e.tojson()).toList(),
+                          ),
+                        );*/
+                        await PreferencesManager().setString(
                           "tasks",
                           jsonEncode(
                             allDataList.map((e) => e.tojson()).toList(),
                           ),
                         );
+
                         _loadtasks();
                       }
                       // pref.setString("tasks", jsonEncode(updatedTask));

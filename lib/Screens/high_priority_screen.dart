@@ -2,9 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 
 import '../Models/task_model.dart';
+import '../core/services/preferences_manager.dart';
 import '../widgets/task_list_widget.dart';
 
 class HighPriorityScreen extends StatefulWidget {
@@ -31,10 +32,8 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
     setState(() {
       isLoading = true;
     });
-    // await Future.delayed(Duration(seconds: 3));
-    final pref = await SharedPreferences.getInstance();
 
-    final taskJson = pref.getString("tasks");
+    final taskJson = await PreferencesManager().getString('tasks');
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -43,7 +42,9 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
         HighPriorityTasks = decoded
             .map((element) => TaskModel.fromjson(element))
             .where((element) => element.isHighPriority)
-            .toList().reversed.toList();
+            .toList()
+            .reversed
+            .toList();
       });
     }
     setState(() {
@@ -54,46 +55,40 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("High Priority Tasks"),),
+      appBar: AppBar(title: Text("High Priority Tasks")),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: isLoading
             ? Center(child: CircularProgressIndicator(color: Colors.white))
             : TaskListWidget(
-          tasks: HighPriorityTasks,
-          onTap: (value, index) async {
-            setState(() {
-              HighPriorityTasks[index!].isDone = value ?? false;
-            });
-            final pref = await SharedPreferences.getInstance();
+                tasks: HighPriorityTasks,
+                onTap: (value, index) async {
+                  setState(() {
+                    HighPriorityTasks[index!].isDone = value ?? false;
+                  });
 
-            // final updatedTask = tasks
-            //     .map((element) => element.tojson())
-            //     .toList();
-            final allData = pref.getString("tasks");
-            if (allData != null) {
-              List<TaskModel> allDataList =
-              (jsonDecode(allData) as List)
-                  .map((element) => TaskModel.fromjson(element))
-                  .toList();
-              final newIndex = allDataList.indexWhere(
-                    (e) => e.id == HighPriorityTasks[index ?? 0].id,
-              );
-              allDataList[newIndex] = HighPriorityTasks[index];
-              // pref.setString("tasks", jsonEncode(allDataList));
-              await pref.setString(
-                "tasks",
-                jsonEncode(
-                  allDataList.map((e) => e.tojson()).toList(),
-                ),
-              );
-              _loadtasks();
-            }
-            // pref.setString("tasks", jsonEncode(updatedTask));
-            // _loadtasks();
-          },
-          emptyMassage: "No Task Found",
-        ),
+                  final allData = await PreferencesManager().getString('tasks');
+
+                  if (allData != null) {
+                    List<TaskModel> allDataList = (jsonDecode(allData) as List)
+                        .map((element) => TaskModel.fromjson(element))
+                        .toList();
+                    final newIndex = allDataList.indexWhere(
+                      (e) => e.id == HighPriorityTasks[index ?? 0].id,
+                    );
+                    allDataList[newIndex] = HighPriorityTasks[index];
+
+                    await PreferencesManager().setString(
+                      'tasks',
+                      jsonEncode(allDataList.map((e) => e.tojson()).toList()),
+                    );
+
+                    _loadtasks();
+                  }
+
+                },
+                emptyMassage: "No Task Found",
+              ),
       ),
     );
   }

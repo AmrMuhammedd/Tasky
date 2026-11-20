@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Models/task_model.dart';
+import '../core/services/preferences_manager.dart';
 import '../widgets/task_list_widget.dart';
 
 class CompletedTasksScreen extends StatefulWidget {
@@ -31,9 +31,11 @@ class _CompletedTasksScreenState extends State<CompletedTasksScreen> {
       isLoading = true;
     });
     // await Future.delayed(Duration(seconds: 3));
-    final pref = await SharedPreferences.getInstance();
+    /* final pref = await SharedPreferences.getInstance();
 
-    final taskJson = pref.getString("tasks");
+    final taskJson = pref.getString("tasks");*/
+
+    final taskJson = await PreferencesManager().getString('tasks');
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -52,63 +54,74 @@ class _CompletedTasksScreenState extends State<CompletedTasksScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsetsGeometry.all(18),
-            child: Text(
-              "Completed Tasks",
-              style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsGeometry.all(18),
+          child: Text(
+            "Completed Tasks",
+            style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
           ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: isLoading
-                  ? Center(child: CircularProgressIndicator(color: Colors.white))
-                  : TaskListWidget(
-                tasks: completedTasks,
-                onTap: (value, index) async {
-                  setState(() {
-                    completedTasks[index!].isDone = value ?? false;
-                  });
-                  final pref = await SharedPreferences.getInstance();
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: isLoading
+                ? Center(child: CircularProgressIndicator(color: Colors.white))
+                : TaskListWidget(
+                    tasks: completedTasks,
+                    onTap: (value, index) async {
+                      setState(() {
+                        completedTasks[index!].isDone = value ?? false;
+                      });
 
-                  final updatedTask = completedTasks
-                      .map((element) => element.tojson())
-                      .toList();
-                  final allData = pref.getString("tasks");
-                  if (allData != null) {
-                    List<TaskModel> allDataList = (jsonDecode(allData) as List)
-                        .map((element) => TaskModel.fromjson(element))
-                        .toList();
-                    final newIndex = allDataList.indexWhere(
+                      final updatedTask = completedTasks
+                          .map((element) => element.tojson())
+                          .toList();
+                      /* final pref = await SharedPreferences.getInstance();
+
+                      final allData = await PreferencesManager().getString(
+                        'tasks',
+                      );*/
+                      final allData = await PreferencesManager().getString(
+                        'tasks',
+                      );
+
+                      if (allData != null) {
+                        List<TaskModel> allDataList =
+                            (jsonDecode(allData) as List)
+                                .map((element) => TaskModel.fromjson(element))
+                                .toList();
+                        final newIndex = allDataList.indexWhere(
                           (e) => e.id == completedTasks[index ?? 0].id,
-                    );
-                    allDataList[newIndex] = completedTasks[index];
-                    // pref.setString("tasks", jsonEncode(allDataList));
-                    await pref.setString(
-                      "tasks",
-                      jsonEncode(
-                        allDataList.map((e) => e.tojson()).toList(),
-                      ),
-                    );
-                    _loadtasks();
-                  }
+                        );
+                        allDataList[newIndex] = completedTasks[index];
+                        // pref.setString("tasks", jsonEncode(allDataList));
+                        /* await pref.setString(
+                          "tasks",
+                          jsonEncode(
+                            allDataList.map((e) => e.tojson()).toList(),
+                          ),
+                        );*/
+                        await PreferencesManager().setString(
+                          'tasks',
+                          jsonEncode(
+                            allDataList.map((e) => e.tojson()).toList(),
+                          ),
+                        );
 
+                        _loadtasks();
+                      }
 
-                  // pref.setString("tasks", jsonEncode(updatedTask));
-                  // _loadtasks();
-                },
-                emptyMassage: "No Task Found",
-              ),
-            ),
+                      // pref.setString("tasks", jsonEncode(updatedTask));
+                      // _loadtasks();
+                    },
+                    emptyMassage: "No Task Found",
+                  ),
           ),
-        ],
-      )
-
-    ;
+        ),
+      ],
+    );
   }
 }

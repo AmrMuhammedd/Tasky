@@ -6,11 +6,12 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:to_do_app/Models/task_model.dart';
 import 'package:to_do_app/Screens/add_task_screen.dart';
 import 'package:to_do_app/widgets/task_list_widget.dart';
 
+import '../core/services/preferences_manager.dart';
 import '../widgets/achieved_tasks_widget.dart';
 import '../widgets/high_priority_tasks_widget.dart';
 import '../widgets/sliver_task_list_widget.dart';
@@ -45,9 +46,8 @@ class _HomeScreenState extends State<HomeScreen> {
       isLoading = true;
     });
     //  await Future.delayed(Duration(seconds: 1));
-    final pref = await SharedPreferences.getInstance();
 
-    final taskJson = pref.getString("tasks");
+    final taskJson = await PreferencesManager().getString('tasks');
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -66,10 +66,11 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       tasks[index].isDone = value ?? false;
     });
-    final pref = await SharedPreferences.getInstance();
+    //final pref = await SharedPreferences.getInstance();
 
     final updatedTask = tasks.map((element) => element.tojson()).toList();
-    pref.setString("tasks", jsonEncode(updatedTask));
+    // pref.setString("tasks", jsonEncode(updatedTask));
+    await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
   }
 
   _calcPercentage() {
@@ -79,8 +80,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadusername() async {
-    final pref = await SharedPreferences.getInstance();
-    username = pref.getString("username");
+  /*  final pref = await SharedPreferences.getInstance();
+    username = pref.getString("username");*/
+    username =await PreferencesManager().getString("username");
+
+
     setState(() {});
   }
 
@@ -185,21 +189,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 8),
 
                   HighPriorityTasksWidget(
-                    /*listOfHighPriority: tasks
-              .where((e) => e.isHighPriority)
-              .toList(),*/
+
                     tasks: tasks,
                     refresh: _loadtasks,
                     onTap: (value, index) async {
-                      // setState(() {
-                      // tasks[index].isDone = value ?? false;
-                      // });
-                      // final pref = await SharedPreferences.getInstance();
-                      //
-                      // final updatedTask = tasks
-                      // .map((element) => element.tojson())
-                      // .toList();
-                      // pref.setString("tasks", jsonEncode(updatedTask));
                       _doneTask(index, value);
                       _calcPercentage();
                     },
@@ -218,13 +211,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             isLoading
-                ? SliverToBoxAdapter(child: Center(child: CircularProgressIndicator(color: Colors.white)))
+                ? SliverToBoxAdapter(
+                    child: Center(
+                      child: CircularProgressIndicator(color: Colors.white),
+                    ),
+                  )
                 : SliverTaskListWidget(
                     tasks: tasks,
                     onTap: (bool? value, int? index) async {
-
                       _doneTask(index!, value);
-                      // _loadtasks();
+
                       _calcPercentage();
                     },
                     emptyMassage: "No Data",

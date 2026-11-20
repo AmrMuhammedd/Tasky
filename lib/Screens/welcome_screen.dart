@@ -1,10 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:to_do_app/Screens/home_screen.dart';
 import 'package:to_do_app/Screens/main_screen.dart';
 
+import '../core/services/preferences_manager.dart';
 import '../core/widgets/cutom_text_form_feild_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -95,44 +96,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      /*         */
-                      /*  Text(
-                        "Full Name",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),*/
-                      /*
-                      SizedBox(height: 8),
-
-
-                      TextFormField(
-                        // onChanged: (value) {
-                        //   // print(value);
-                        //   name = value;
-                        // },
-                        controller: controller,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty)
-                            return "Enter valid Full name";
-                        },
-                        style: TextStyle(color: Colors.white),
-                        decoration: InputDecoration(
-                          hintText: "e.g. Sarah Khalid",
-
-                          //  hint: Text("e.g. Sarah Khalid"),
-                          filled: true,
-                          fillColor: Color(0xff282828),
-                          hintStyle: TextStyle(color: Color(0xFF6D6D6D)),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(16),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                        cursorColor: Colors.white,
-                      ),*/
                       CutomTextFormFeildScreen(
                         title: "Full Name",
                         taskDescriptionController: controller,
@@ -163,11 +126,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           if (controller.text.trim().isNotEmpty) {
                             //.trim() y3ny yshel ay space mwgood 3shan lw el user kateeb space only
                             //  controller.clear(); //بيمسح الي مكتوب
-                            final pref = await SharedPreferences.getInstance();
+                           await PreferencesManager().setString(
+                              'username',
+                              controller.value.text,
+                            );
+                          /*  final pref = await SharedPreferences.getInstance();
                             await pref.setString(
                               "username",
                               controller.value.text,
-                            );
+                            );*/
 
                             Navigator.pushReplacement(
                               context,
@@ -179,7 +146,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ///TODO: show SnackBar
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text("Please Enter Your Full Name️"),
+                                content: Text("Please Enter Your Full Name️0"),
                               ),
                             );
                           }
