@@ -136,21 +136,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Text(
                             "Good Evening ,$username ",
-                            style: TextStyle(
-                              color: Color(0XFFFFFCFC),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400,
-                            ),
+                            style: Theme.of(context).textTheme.titleMedium,
                           ),
 
                           Text(
                             "One task at a time.One step closer.",
-                            style: TextStyle(
-                              color: Color(0XFFC6C6C6),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
+                            style:  Theme.of(context).textTheme.titleSmall,
+                          )
                         ],
                       ),
                     ],
@@ -158,21 +150,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 16),
                   Text(
                     "Yuhuu ,Your work Is",
-                    style: TextStyle(
-                      fontSize: 32,
-                      color: Color(0xFFFFFCFC),
-                      fontWeight: FontWeight.w400,
-                    ),
+                   style:Theme.of(context).textTheme.displayLarge
                   ),
                   Row(
                     children: [
                       Text(
                         "almost done ! ",
-                        style: TextStyle(
-                          fontSize: 32,
-                          color: Color(0xFFFFFCFC),
-                          fontWeight: FontWeight.w400,
-                        ),
+                          style:Theme.of(context).textTheme.displayLarge
                       ),
                       SvgPicture.asset(
                         "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",

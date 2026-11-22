@@ -22,15 +22,11 @@ class AchievedTasksWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16),
       width: double.infinity,
-      //  height: 72,
-      //decoration: BoxDecoration(color: Color(0XFF282828)),
       decoration: BoxDecoration(
-        color: const Color(0XFF282828),
+       // color: const Color(0XFF282828),
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(20),
-        // border: Border.all(
-        //   color: Colors.white,
-        //   width: 2,
-        // ),
+
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -40,19 +36,11 @@ class AchievedTasksWidget extends StatelessWidget {
             children: [
               Text(
                 "Achieved Tasks",
-                style: TextStyle(
-                  color: Color(0xFFFFFCFC),
-                  fontSize: 24,
-                  fontWeight: FontWeight.w400,
-                ),
+                style:Theme.of(context).textTheme.titleMedium
               ),
               Text(
                 "$numberOfDone Out of $numberOfTasks Done",
-                style: TextStyle(
-                  color: Color(0xFFC6C6C6),
-                  fontSize: 20,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: Theme.of(context).textTheme.titleSmall
               ),
             ],
           ),
@@ -75,11 +63,7 @@ class AchievedTasksWidget extends StatelessWidget {
               ),
               Text(
                 "${(percentage * 100).toInt()}%",
-                style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 16,
-                  color: Color(0XFFFFFCFC),
-                ),
+                style: Theme.of(context).textTheme.titleMedium
               ),
             ],
           ),

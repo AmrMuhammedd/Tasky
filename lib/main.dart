@@ -7,13 +7,19 @@ import 'package:to_do_app/core/theme/light_theme.dart';
 import 'Screens/home_screen.dart';
 import 'core/services/preferences_manager.dart';
 
+ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.dark);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  /* final pref = await SharedPreferences.getInstance();
-  String? username = pref.getString("username");*/
-  // PreferencesManager preferencesManager=PreferencesManager();
   await PreferencesManager().init();
+  bool result = PreferencesManager().getBool("theme") ?? true;
+  if (result) {
+    themeNotifier.value = ThemeMode.dark;
+  } else {
+    themeNotifier.value = ThemeMode.light;
+  }
   String? username = PreferencesManager().getString("username");
+
   runApp(MyApp(username: username));
 }
 
@@ -25,20 +31,35 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'TO DO APP',
-      theme: lightTheme.copyWith(
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xff15B86C),
-            foregroundColor: Color(0xffFFFCFC),
-            fixedSize: Size(MediaQuery.of(context).size.width, 50),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeNotifier,
+      builder: (BuildContext context, value, Widget? child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'TO DO APP',
+          darkTheme: darkTheme.copyWith(
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xff15B86C),
+                foregroundColor: Color(0xffFFFCFC),
+                fixedSize: Size(MediaQuery.of(context).size.width, 50),
+              ),
+            ),
           ),
-        ),
-      ),
+          themeMode: value,
+          theme: lightTheme.copyWith(
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Color(0xff15B86C),
+                foregroundColor: Color(0xffFFFCFC),
+                fixedSize: Size(MediaQuery.of(context).size.width, 50),
+              ),
+            ),
+          ),
 
-      home: username == null ? WelcomeScreen() : MainScreen(),
+          home: username == null ? WelcomeScreen() : MainScreen(),
+        );
+      },
     );
     //   home: OnBoradingScreen(),);
   }

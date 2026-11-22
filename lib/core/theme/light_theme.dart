@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
   // brightness: Brightness.light,
+  colorScheme: ColorScheme.light(primaryContainer: Color(0XFFFFFFFF)),
   scaffoldBackgroundColor: Color(0XFFF6F7F9),
   appBarTheme: AppBarTheme(
     backgroundColor: Color(0XFFFFFFFF),
@@ -47,6 +48,27 @@ ThemeData lightTheme = ThemeData(
     ),
   ),
   textTheme: TextTheme(
+    titleLarge: TextStyle(
+      fontWeight: FontWeight.w400,
+
+      color: Color(0XFF6A6A6A),
+      fontSize: 16,
+      //fontWeight: FontWeight.w400,
+      decoration: TextDecoration.lineThrough,
+
+      decorationColor: Color(0xFF49454F),
+      overflow: TextOverflow.ellipsis,
+    ),
+    titleMedium: TextStyle(
+      color: Color(0XFF161F1B),
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+    ),
+    titleSmall: TextStyle(
+      color: Color(0XFF3A4640),
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+    ),
     displayMedium: TextStyle(
       fontSize: 28,
       color: Color(0xFF161F1B),
@@ -54,6 +76,11 @@ ThemeData lightTheme = ThemeData(
     ),
     displaySmall: TextStyle(
       fontSize: 24,
+      color: Color(0xFF161F1B),
+      fontWeight: FontWeight.w400,
+    ),
+    displayLarge: TextStyle(
+      fontSize: 32,
       color: Color(0xFF161F1B),
       fontWeight: FontWeight.w400,
     ),
@@ -81,5 +108,11 @@ ThemeData lightTheme = ThemeData(
       borderSide: BorderSide(color: Color(0XFFD1DAD6), width: 1),
     ),
   ),
-  colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+  checkboxTheme: CheckboxThemeData(
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadiusGeometry.circular(4),
+    ),
+    side: BorderSide(color: Color(0XFFD1DAD6), width: 2),
+  ),
+  // colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );

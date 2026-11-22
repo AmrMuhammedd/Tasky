@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:to_do_app/Models/task_model.dart';
 import 'package:to_do_app/Screens/high_priority_screen.dart';
+import 'package:to_do_app/core/widgets/custom_check_box.dart';
 
 class HighPriorityTasksWidget extends StatelessWidget {
   const HighPriorityTasksWidget({
@@ -10,7 +11,7 @@ class HighPriorityTasksWidget extends StatelessWidget {
     //  required this.listOfHighPriority,
     required this.onTap,
     required this.tasks,
-    required this.refresh
+    required this.refresh,
   });
 
   // final List<TaskModel> listOfHighPriority;
@@ -19,7 +20,6 @@ class HighPriorityTasksWidget extends StatelessWidget {
   final Function(bool?, int) onTap;
   final Function refresh;
 
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,7 +27,9 @@ class HighPriorityTasksWidget extends StatelessWidget {
       width: double.infinity,
 
       decoration: BoxDecoration(
-        color: const Color(0XFF282828),
+        color: /*const Color(0XFF282828),*/ Theme.of(context)
+            .colorScheme
+            .primaryContainer,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -49,38 +51,25 @@ class HighPriorityTasksWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 ...tasks.reversed.where((e) => e.isHighPriority).take(4).map((
-                  element,
+                  task,
                 ) {
                   return Row(
                     children: [
-                      Checkbox(
-                        activeColor: Color(0xFF15B86C),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(4),
-                        ),
-
-                        value: element.isDone,
+                      CustomCheckBox(
+                        value: task.isDone,
                         onChanged: (value) async {
                           final index = tasks.indexWhere(
-                            (e) => e.id == element.id,
+                            (e) => e.id == task.id,
                           );
                           onTap(value, index);
                         },
                       ),
                       Expanded(
                         child: Text(
-                          element.taskName ?? "",
-                          style: TextStyle(
-                            color: element.isDone
-                                ? Color(0xFFA0A0A0)
-                                : Color(0xFFFFFCFC),
-                            fontSize: 16,
-                            decoration: element.isDone
-                                ? TextDecoration.lineThrough
-                                : TextDecoration.none,
-                            decorationColor: Color(0xFFA0A0A0),
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          task.taskName ?? "",
+                          style: task.isDone
+                              ? Theme.of(context).textTheme.titleLarge
+                              : Theme.of(context).textTheme.titleMedium,
                           maxLines: 1,
                         ),
                       ),
@@ -92,7 +81,7 @@ class HighPriorityTasksWidget extends StatelessWidget {
           ),
           GestureDetector(
             onTap: () async {
-           await   Navigator.push(
+              await Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) {
@@ -100,15 +89,40 @@ class HighPriorityTasksWidget extends StatelessWidget {
                   },
                 ),
               );
-           refresh();
+              refresh();
             },
-            child: SvgPicture.asset(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Container(
+                height: 56,
+                width: 48,
+                padding:  EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  shape: BoxShape.circle,
+                  border: Border.all(color:  Color(0xFF6E6E6E)),
+                ),
+                child:
+                SvgPicture.asset(
+                  "assets/images/arrow-up-right.svg",
+                  height: 24,
+                  width: 24,
+                 /* colorFilter: const ColorFilter.mode(
+                    Colors.red,
+                    BlendMode.srcIn,
+                  ),*/
+                ),
+              ),
+            ),
+          ),
+
+          /* SvgPicture.asset(
+
               "assets/images/Frame 29.svg",
               width: 40,
               height: 40,
               colorFilter: ColorFilter.mode(Color(0XFF6E6E6E), BlendMode.dstIn),
-            ),
-          ),
+            ),*/
         ],
       ),
     );

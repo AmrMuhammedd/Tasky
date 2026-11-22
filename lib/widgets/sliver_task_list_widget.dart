@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import 'package:to_do_app/Models/task_model.dart';
 
+import '../core/widgets/custom_check_box.dart';
+
 class SliverTaskListWidget extends StatelessWidget {
   const SliverTaskListWidget({
     super.key,
@@ -50,7 +52,13 @@ class SliverTaskListWidget extends StatelessWidget {
                     child: Row(
                       children: [
                         SizedBox(width: 8),
-                        Checkbox(
+                        CustomCheckBox(
+                          value: tasks[index].isDone,
+                          onChanged: (value) async {
+                            onTap(value, index);
+                          },
+                        ),
+                       /* Checkbox(
                           activeColor: Color(0xFF15B86C),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadiusGeometry.circular(4),
@@ -59,7 +67,7 @@ class SliverTaskListWidget extends StatelessWidget {
                           onChanged: (value) async {
                             onTap(value, index);
                           },
-                        ),
+                        ),*/
                         SizedBox(width: 16),
                         Expanded(
                           child: Column(
