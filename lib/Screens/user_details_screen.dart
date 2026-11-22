@@ -121,7 +121,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                     }
                   },
                   child: Text(
-                    "Save Changes01",
+                    "Save Changes",
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                   ),
                 ),

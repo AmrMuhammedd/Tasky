@@ -36,10 +36,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Image(image: AssetImage("assets/images/Vector.png"),
-                    //   height: 42,
-                    //   width: 42,),
-
                     SvgPicture.asset(
                       "assets/images/Vector.svg",
                       height: 42,
@@ -48,11 +44,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     SizedBox(width: 16),
                     Text(
                       "Tasky",
-                      style: TextStyle(
-                        color: Color(0XFFFFFFFF),
-                        fontSize: 28,
-                        fontWeight: FontWeight.w400,
-                      ),
+
+                      style: Theme.of(context).textTheme.displayMedium,
                     ),
                   ],
                 ),
@@ -62,13 +55,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   children: [
                     Text(
                       "Welcome To Tasky ",
-                      style: TextStyle(
-                        color: Color(0XFFFFFCFC),
-                        fontSize: 24,
-                        fontWeight: FontWeight.w400,
-                      ),
+                      style:
+                      Theme.of(context).textTheme.displaySmall
+
                     ),
-                    //  Image(image: AssetImage("assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.png"))
                     SvgPicture.asset(
                       "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
                     ),
@@ -76,11 +66,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
                 Text(
                   "Your productivity journey starts here.",
-                  style: TextStyle(
-                    color: Color(0XFFFFFCFC),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style:
+                  Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 16)
+                   ,
                 ),
                 SizedBox(height: 24),
                 SvgPicture.asset(
@@ -111,30 +99,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
                       SizedBox(height: 24),
                       ElevatedButton(
-                        /*  style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xff15B86C),
-                          foregroundColor: Color(0xffFFFCFC),
-                          //   minimumSize: const Size(double.infinity, 50),
-                          fixedSize: Size(
-                            MediaQuery.of(context).size.width,
-                            50,
-                          ),
-                        ),*/
                         onPressed: () async {
                           print(controller.text);
                           _key.currentState?.validate();
                           if (controller.text.trim().isNotEmpty) {
                             //.trim() y3ny yshel ay space mwgood 3shan lw el user kateeb space only
                             //  controller.clear(); //بيمسح الي مكتوب
-                           await PreferencesManager().setString(
+                            await PreferencesManager().setString(
                               'username',
                               controller.value.text,
                             );
-                          /*  final pref = await SharedPreferences.getInstance();
-                            await pref.setString(
-                              "username",
-                              controller.value.text,
-                            );*/
 
                             Navigator.pushReplacement(
                               context,
