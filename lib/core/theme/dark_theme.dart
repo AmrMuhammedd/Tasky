@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 ThemeData darkTheme = ThemeData(
   useMaterial3: true,
-  // brightness: Brightness.dark,
+   brightness: Brightness.dark,
   colorScheme: ColorScheme.dark(primaryContainer: Color(0XFF282828)),
   scaffoldBackgroundColor: Color(0XFF181818),
   appBarTheme: AppBarTheme(

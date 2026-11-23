@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:to_do_app/Screens/user_details_screen.dart';
 import 'package:to_do_app/Screens/welcome_screen.dart';
+import 'package:to_do_app/core/theme/theme_controller.dart';
 import 'package:to_do_app/main.dart';
 
 import '../core/services/preferences_manager.dart';
@@ -18,7 +19,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String? username;
   String? motivationQuote;
   bool isLoading = true;
-  bool isDarkMode = false;
 
   @override
   void initState() {
@@ -37,7 +37,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       motivationQuote =
           PreferencesManager().getString('motivation_quote') ??
           "One task at a time. One step closer.";
-      isDarkMode=PreferencesManager().getBool("theme")??true;
 
       isLoading = false;
     });
@@ -167,18 +166,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                   leading: SvgPicture.asset("assets/images/moon-01.svg"),
-                  trailing: Switch(
-                    value: isDarkMode,
-                    onChanged: (value) async {
-                      setState(()  {
-                        isDarkMode = value;
-                        if (!isDarkMode)
-                          themeNotifier.value = ThemeMode.light;
-                        else
-                          themeNotifier.value = ThemeMode.dark;
-
-                      });
-                      await PreferencesManager().setBool("theme", value);
+                  trailing: ValueListenableBuilder(
+                    valueListenable: ThemeController.themeNotifier,
+                    builder: (BuildContext context, value, Widget? child) {
+                      return Switch(
+                        value:
+                        value ==
+                            ThemeMode.dark,
+                        //if value equal true this will assign true(dark) else will assign false(light)
+                        onChanged: (value) async {
+                          ThemeController.toggleTheme();
+                        },
+                      );
                     },
                   ),
                 ),

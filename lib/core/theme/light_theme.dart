@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
-  // brightness: Brightness.light,
+   brightness: Brightness.light,
   colorScheme: ColorScheme.light(primaryContainer: Color(0XFFFFFFFF)),
   scaffoldBackgroundColor: Color(0XFFF6F7F9),
   appBarTheme: AppBarTheme(

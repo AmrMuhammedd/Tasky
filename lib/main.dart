@@ -3,21 +3,17 @@ import 'package:to_do_app/Screens/main_screen.dart';
 import 'package:to_do_app/Screens/welcome_screen.dart';
 import 'package:to_do_app/core/theme/dark_theme.dart';
 import 'package:to_do_app/core/theme/light_theme.dart';
+import 'package:to_do_app/core/theme/theme_controller.dart';
 
 import 'Screens/home_screen.dart';
 import 'core/services/preferences_manager.dart';
 
-ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.dark);
+/*ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.dark);*/
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PreferencesManager().init();
-  bool result = PreferencesManager().getBool("theme") ?? true;
-  if (result) {
-    themeNotifier.value = ThemeMode.dark;
-  } else {
-    themeNotifier.value = ThemeMode.light;
-  }
+  ThemeController().init();
   String? username = PreferencesManager().getString("username");
 
   runApp(MyApp(username: username));
@@ -32,7 +28,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<ThemeMode>(
-      valueListenable: themeNotifier,
+      valueListenable: ThemeController.themeNotifier,
       builder: (BuildContext context, value, Widget? child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
