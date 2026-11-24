@@ -37,17 +37,36 @@ ThemeData lightTheme = ThemeData(
         return 2;
     }),
   ),
+  floatingActionButtonTheme: FloatingActionButtonThemeData(
+    backgroundColor: Color(0XFF15B86C),
+    foregroundColor: Color(0XFFFFFCFC),
+      extendedTextStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500)
+
+       /*
+       TextStyle(fontSize: 14,fontWeight: FontWeight.w500)*/
+  ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: Color(0xff15B86C),
       foregroundColor: Color(0xffFFFCFC),
-
+    /*  textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),*/
       //fixedSize: Size(MediaQuery.of(context).size.width, 50),
 
       // fixedSize: Size(double.infinity, 50),
     ),
   ),
   textTheme: TextTheme(
+    labelSmall: TextStyle(
+      color: Color(0XFF161F1B),
+      fontSize: 20,
+      fontWeight: FontWeight.w400,
+    ),
+    labelLarge: TextStyle(
+      color: Colors.black,
+      fontSize: 24,
+      fontWeight: FontWeight.bold,
+    ),
+
     titleLarge: TextStyle(
       fontWeight: FontWeight.w400,
 
@@ -114,5 +133,8 @@ ThemeData lightTheme = ThemeData(
     ),
     side: BorderSide(color: Color(0XFFD1DAD6), width: 2),
   ),
+  iconTheme: IconThemeData(
+    color: Color(0XFF3A4640)
+  )
   // colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );

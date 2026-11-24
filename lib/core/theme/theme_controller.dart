@@ -21,4 +21,5 @@ class ThemeController {
       await PreferencesManager().setBool("theme", true);
     }
   }
+ static bool isDark()=>ThemeController.themeNotifier.value==ThemeMode.dark;
 }

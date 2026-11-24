@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:to_do_app/Models/task_model.dart';
 import 'package:to_do_app/Screens/high_priority_screen.dart';
+import 'package:to_do_app/core/theme/theme_controller.dart';
 import 'package:to_do_app/core/widgets/custom_check_box.dart';
 
 class HighPriorityTasksWidget extends StatelessWidget {
@@ -100,17 +101,17 @@ class HighPriorityTasksWidget extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.primaryContainer,
                   shape: BoxShape.circle,
-                  border: Border.all(color:  Color(0xFF6E6E6E)),
+                  border: Border.all(color: ThemeController.isDark()? Color(0xFF6E6E6E):Color(0XFFD1DAD6)),
                 ),
                 child:
                 SvgPicture.asset(
                   "assets/images/arrow-up-right.svg",
                   height: 24,
                   width: 24,
-                 /* colorFilter: const ColorFilter.mode(
-                    Colors.red,
+                  colorFilter:  ColorFilter.mode(
+                   ThemeController.isDark()?Color(0XFFC6C6C6):Color(0XFF3A4640),
                     BlendMode.srcIn,
-                  ),*/
+                  ),
                 ),
               ),
             ),

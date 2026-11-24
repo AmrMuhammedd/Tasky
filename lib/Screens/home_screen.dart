@@ -111,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }
           },
           icon: Icon(Icons.add),
-          label: Text("Add New Task"),
+          label: Text("Add New Task"/*,style: TextStyle(fontSize: 14),*/),
         ),
       ),
       body: Padding(
@@ -184,11 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 24),
                   Text(
                     "My Tasks",
-                    style: TextStyle(
-                      color: Color(0XFFFFFCFC),
-                      fontSize: 20,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    style:Theme.of(context).textTheme.labelSmall
                   ),
                 ],
               ),

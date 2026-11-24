@@ -34,7 +34,7 @@ class _AddTaskState extends State<AddTask> {
         centerTitle: false,
         title: Text(
           "New Task",
-          style: TextStyle(color: Color(0xFFFFFCFC), fontSize: 20),
+          style:Theme.of(context).textTheme.labelSmall,
         ),
         //   backgroundColor: Color(0XFF181818),
 

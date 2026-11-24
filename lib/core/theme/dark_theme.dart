@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 ThemeData darkTheme = ThemeData(
   useMaterial3: true,
-   brightness: Brightness.dark,
+  brightness: Brightness.dark,
   colorScheme: ColorScheme.dark(primaryContainer: Color(0XFF282828)),
   scaffoldBackgroundColor: Color(0XFF181818),
   appBarTheme: AppBarTheme(
@@ -37,17 +37,36 @@ ThemeData darkTheme = ThemeData(
         return 2;
     }),
   ),
+  floatingActionButtonTheme: FloatingActionButtonThemeData(
+    backgroundColor: Color(0XFF15B86C),
+    foregroundColor: Color(0XFFFFFCFC),
+    extendedTextStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500)
+    /*
+       TextStyle(fontSize: 14,fontWeight: FontWeight.w500)*/
+  ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: Color(0xff15B86C),
       foregroundColor: Color(0xffFFFCFC),
-
+/*
+      textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),
+*/
       //fixedSize: Size(MediaQuery.of(context).size.width, 50),
 
       // fixedSize: Size(double.infinity, 50),
     ),
   ),
   textTheme: TextTheme(
+    labelSmall: TextStyle(
+      color: Color(0XFFFFFCFC),
+      fontSize: 20,
+      fontWeight: FontWeight.w400,
+    ),
+    labelLarge: TextStyle(
+      color: Colors.white,
+      fontSize: 24,
+      fontWeight: FontWeight.bold,
+    ),
     //done task
     titleLarge: TextStyle(
       fontWeight: FontWeight.w400,
@@ -105,5 +124,6 @@ ThemeData darkTheme = ThemeData(
     ),
     side: BorderSide(color: Color(0XFF6E6E6E), width: 2),
   ),
+  iconTheme: IconThemeData(color: Color(0XFFC6C6C6)),
   //  colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );

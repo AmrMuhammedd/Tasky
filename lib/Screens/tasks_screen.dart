@@ -61,7 +61,7 @@ class _TasksScreenState extends State<TasksScreen> {
           padding: EdgeInsetsGeometry.all(18),
           child: Text(
             "To Do Tasks",
-            style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
+            style: Theme.of(context).textTheme.labelSmall,
           ),
         ),
         Expanded(

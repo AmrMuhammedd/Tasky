@@ -38,6 +38,7 @@ class MyApp extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color(0xff15B86C),
                 foregroundColor: Color(0xffFFFCFC),
+                textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),
                 fixedSize: Size(MediaQuery.of(context).size.width, 50),
               ),
             ),
@@ -48,6 +49,7 @@ class MyApp extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color(0xff15B86C),
                 foregroundColor: Color(0xffFFFCFC),
+                textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),
                 fixedSize: Size(MediaQuery.of(context).size.width, 50),
               ),
             ),
