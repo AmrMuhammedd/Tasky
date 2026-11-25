@@ -44,7 +44,7 @@ class CutomTextFormFeildScreen extends StatelessWidget {
 
             // hint: Text("e.g. Sarah Khalid"),
           ),
-          cursorColor: Colors.white,
+        //  cursorColor: Colors.white,
         ),
       ],
     );

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
-   brightness: Brightness.light,
-  colorScheme: ColorScheme.light(primaryContainer: Color(0XFFFFFFFF)),
+  brightness: Brightness.light,
+  colorScheme: ColorScheme.light(
+    primaryContainer: Color(0XFFFFFFFF),
+    secondary: Color(0XFF161F1B),
+  ),
   scaffoldBackgroundColor: Color(0XFFF6F7F9),
   appBarTheme: AppBarTheme(
     backgroundColor: Color(0XFFFFFFFF),
@@ -40,16 +43,16 @@ ThemeData lightTheme = ThemeData(
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     backgroundColor: Color(0XFF15B86C),
     foregroundColor: Color(0XFFFFFCFC),
-      extendedTextStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500)
+    extendedTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
 
-       /*
+    /*
        TextStyle(fontSize: 14,fontWeight: FontWeight.w500)*/
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: Color(0xff15B86C),
       foregroundColor: Color(0xffFFFCFC),
-    /*  textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),*/
+      /*  textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),*/
       //fixedSize: Size(MediaQuery.of(context).size.width, 50),
 
       // fixedSize: Size(double.infinity, 50),
@@ -133,8 +136,30 @@ ThemeData lightTheme = ThemeData(
     ),
     side: BorderSide(color: Color(0XFFD1DAD6), width: 2),
   ),
-  iconTheme: IconThemeData(
-    color: Color(0XFF3A4640)
-  )
+  iconTheme: IconThemeData(color: Color(0XFF161F1B)),
+  listTileTheme: ListTileThemeData(
+    titleTextStyle: TextStyle(
+      color: Color(0XFF161F1B),
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+    ),
+  ),
+    dividerTheme: DividerThemeData(
+        color: Color(0XFFD1DAD6),
+        thickness: 1
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+        cursorColor: Colors.black,
+      selectionHandleColor: Colors.black,
+      selectionColor: Colors.grey
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: Color(0XFFF6F7F9),
+      type: BottomNavigationBarType.fixed,
+      unselectedItemColor: Color(0XFF3A4640),
+
+      selectedItemColor: Color(0XFF14A662),
+    ),
+  splashFactory: NoSplash.splashFactory,
   // colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );

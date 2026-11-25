@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 ThemeData darkTheme = ThemeData(
   useMaterial3: true,
   brightness: Brightness.dark,
-  colorScheme: ColorScheme.dark(primaryContainer: Color(0XFF282828)),
+  colorScheme: ColorScheme.dark(
+    primaryContainer: Color(0XFF282828),
+    secondary: Color(0XFFFFFCFC),
+  ),
   scaffoldBackgroundColor: Color(0XFF181818),
   appBarTheme: AppBarTheme(
     backgroundColor: Color(0XFF181818),
@@ -40,7 +43,7 @@ ThemeData darkTheme = ThemeData(
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     backgroundColor: Color(0XFF15B86C),
     foregroundColor: Color(0XFFFFFCFC),
-    extendedTextStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500)
+    extendedTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
     /*
        TextStyle(fontSize: 14,fontWeight: FontWeight.w500)*/
   ),
@@ -48,7 +51,7 @@ ThemeData darkTheme = ThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: Color(0xff15B86C),
       foregroundColor: Color(0xffFFFCFC),
-/*
+      /*
       textStyle: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),
 */
       //fixedSize: Size(MediaQuery.of(context).size.width, 50),
@@ -124,6 +127,32 @@ ThemeData darkTheme = ThemeData(
     ),
     side: BorderSide(color: Color(0XFF6E6E6E), width: 2),
   ),
-  iconTheme: IconThemeData(color: Color(0XFFC6C6C6)),
+  iconTheme: IconThemeData(color: Color(0XFFFFFCFC)),
+  listTileTheme: ListTileThemeData(
+    titleTextStyle: TextStyle(
+      color: Color(0XFFFFFCFC),
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+    ),
+  ),
+  dividerTheme: DividerThemeData(
+    color: Color(0XFF6E6E6E),
+    thickness: 1
+  ),
+  textSelectionTheme: TextSelectionThemeData(
+    cursorColor: Colors.white,
+    selectionHandleColor: Colors.white,
+      selectionColor: Colors.grey
+
+  ),
+  bottomNavigationBarTheme: BottomNavigationBarThemeData(
+    backgroundColor: Color(0XFF181818),
+    type: BottomNavigationBarType.fixed,
+    unselectedItemColor: Color(0XFFC6C6C6),
+
+    selectedItemColor: Color(0XFF15B86C),
+  ),
+  splashFactory: NoSplash.splashFactory,
+
   //  colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );

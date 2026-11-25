@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:to_do_app/Screens/home_screen.dart';
 import 'package:to_do_app/Screens/main_screen.dart';
+import 'package:to_do_app/core/widgets/custom_svg_picture.dart';
 
 import '../core/services/preferences_manager.dart';
 import '../core/widgets/cutom_text_form_feild_screen.dart';
@@ -36,8 +37,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(
-                      "assets/images/Vector.svg",
+                    CustomSvgPicture.withoutColor(
+                      path: "assets/images/Vector.svg",
                       height: 42,
                       width: 42,
                     ),
@@ -55,27 +56,27 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   children: [
                     Text(
                       "Welcome To Tasky ",
-                      style:
-                      Theme.of(context).textTheme.displaySmall
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                    CustomSvgPicture.withoutColor(
+                      path: "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
 
                     ),
-                    SvgPicture.asset(
-                      "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
-                    ),
+
                   ],
                 ),
                 Text(
                   "Your productivity journey starts here.",
-                  style:
-                  Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 16)
-                   ,
+                  style: Theme.of(context).textTheme.displaySmall!
+                      .copyWith(fontSize: 16),
                 ),
                 SizedBox(height: 24),
-                SvgPicture.asset(
-                  "assets/images/boy_set.svg",
-                  width: 215,
+                CustomSvgPicture.withoutColor(
+                  path: "assets/images/boy_set.svg",
                   height: 200,
+                  width: 215,
                 ),
+
                 SizedBox(height: 24),
 
                 Padding(

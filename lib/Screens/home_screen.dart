@@ -12,6 +12,7 @@ import 'package:to_do_app/Screens/add_task_screen.dart';
 import 'package:to_do_app/widgets/task_list_widget.dart';
 
 import '../core/services/preferences_manager.dart';
+import '../core/widgets/custom_svg_picture.dart';
 import '../widgets/achieved_tasks_widget.dart';
 import '../widgets/high_priority_tasks_widget.dart';
 import '../widgets/sliver_task_list_widget.dart';
@@ -158,9 +159,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         "almost done ! ",
                           style:Theme.of(context).textTheme.displayLarge
                       ),
-                      SvgPicture.asset(
-                        "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
+                      CustomSvgPicture.withoutColor(
+                        path: "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
+
                       ),
+
                     ],
                   ),
                   SizedBox(height: 16),

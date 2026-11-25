@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:to_do_app/Screens/user_details_screen.dart';
 import 'package:to_do_app/Screens/welcome_screen.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
+import 'package:to_do_app/core/widgets/custom_svg_picture.dart';
 import 'package:to_do_app/main.dart';
 
 import '../core/services/preferences_manager.dart';
@@ -55,7 +56,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   padding: EdgeInsetsGeometry.only(top: 8),
                   child: Text(
                     "My Profile",
-                    style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
+                    style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ),
                 Center(
@@ -78,11 +79,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               height: 45,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(100),
-                                color: Color(0XFF282828),
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .primaryContainer,
                               ),
                               child: Icon(
                                 Icons.camera_alt,
-                                color: Color(0XFFFFFCFC),
+                                //  color: Color(0XFFFFFCFC),
                                 size: 26,
                               ),
                             ),
@@ -94,20 +97,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         (username?.isNotEmpty == true)
                             ? username!
                             : "user name",
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w400,
-                          color: Color(0XFFFFFCFC),
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall,
                       ),
                       Text(
                         motivationQuote ??
                             "One task at a time. One step closer.",
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: Color(0XFFC6C6C6),
-                        ),
+                        style: Theme.of(context).textTheme.titleSmall,
                       ),
                     ],
                   ),
@@ -115,11 +110,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SizedBox(height: 24),
                 Text(
                   "Profile Info",
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0XFFFFFCFC),
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall,
                 ),
                 SizedBox(height: 24),
 
@@ -142,37 +133,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }
                   },
                   contentPadding: EdgeInsetsGeometry.all(0),
-                  title: Text(
-                    "User Details",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0XFFFFFCFC),
-                    ),
+                  title: Text("User Details"),
+                  leading: CustomSvgPicture(
+                    path: "assets/images/profile_person.svg",
                   ),
-                  leading: SvgPicture.asset("assets/images/profile_person.svg"),
-                  trailing: SvgPicture.asset("assets/images/back.svg"),
+                  trailing: CustomSvgPicture(path: "assets/images/back.svg"),
                 ),
                 //SizedBox(height: 24),
-                Divider(color: Color(0XFF6E6E6E), thickness: 1),
+                Divider(),
                 ListTile(
                   contentPadding: EdgeInsetsGeometry.all(0),
-                  title: Text(
-                    "Dark Mode",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0XFFFFFCFC),
-                    ),
-                  ),
-                  leading: SvgPicture.asset("assets/images/moon-01.svg"),
+                  title: Text("Dark Mode"),
+                  leading: CustomSvgPicture(path: "assets/images/moon-01.svg"),
+
                   trailing: ValueListenableBuilder(
                     valueListenable: ThemeController.themeNotifier,
                     builder: (BuildContext context, value, Widget? child) {
                       return Switch(
-                        value:
-                        value ==
-                            ThemeMode.dark,
+                        value: value == ThemeMode.dark,
                         //if value equal true this will assign true(dark) else will assign false(light)
                         onChanged: (value) async {
                           ThemeController.toggleTheme();
@@ -182,7 +160,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
 
-                Divider(color: Color(0XFF6E6E6E), thickness: 1),
+                Divider(),
                 ListTile(
                   onTap: () async {
                     /// TODO : Logout
@@ -203,16 +181,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     );
                   },
                   contentPadding: EdgeInsetsGeometry.all(0),
-                  title: Text(
-                    "Log Out",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0XFFFFFCFC),
-                    ),
-                  ),
-                  leading: SvgPicture.asset("assets/images/logout.svg"),
-                  trailing: SvgPicture.asset("assets/images/back.svg"),
+                  title: Text("Log Out"),
+                  leading: CustomSvgPicture(path: "assets/images/logout.svg"),
+
+                  trailing: CustomSvgPicture(path: "assets/images/back.svg"),
                 ),
               ],
             ),

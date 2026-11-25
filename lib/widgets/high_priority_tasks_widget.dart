@@ -6,6 +6,8 @@ import 'package:to_do_app/Screens/high_priority_screen.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 import 'package:to_do_app/core/widgets/custom_check_box.dart';
 
+import '../core/widgets/custom_svg_picture.dart';
+
 class HighPriorityTasksWidget extends StatelessWidget {
   const HighPriorityTasksWidget({
     super.key,
@@ -104,26 +106,17 @@ class HighPriorityTasksWidget extends StatelessWidget {
                   border: Border.all(color: ThemeController.isDark()? Color(0xFF6E6E6E):Color(0XFFD1DAD6)),
                 ),
                 child:
-                SvgPicture.asset(
-                  "assets/images/arrow-up-right.svg",
+                CustomSvgPicture(
+                  path: "assets/images/arrow-up-right.svg",
                   height: 24,
                   width: 24,
-                  colorFilter:  ColorFilter.mode(
-                   ThemeController.isDark()?Color(0XFFC6C6C6):Color(0XFF3A4640),
-                    BlendMode.srcIn,
-                  ),
                 ),
+
               ),
             ),
           ),
 
-          /* SvgPicture.asset(
 
-              "assets/images/Frame 29.svg",
-              width: 40,
-              height: 40,
-              colorFilter: ColorFilter.mode(Color(0XFF6E6E6E), BlendMode.dstIn),
-            ),*/
         ],
       ),
     );

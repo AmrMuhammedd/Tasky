@@ -61,7 +61,7 @@ class _CompletedTasksScreenState extends State<CompletedTasksScreen> {
           padding: EdgeInsetsGeometry.all(18),
           child: Text(
             "Completed Tasks",
-            style: TextStyle(fontSize: 20, color: Color(0XFFFFFCFC)),
+            style: Theme.of(context).textTheme.labelSmall,
           ),
         ),
         Expanded(
