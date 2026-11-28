@@ -1,7 +1,8 @@
 enum TaskItemActionsEnum {
-  markAsDone(name: "MarkAsDone"),
-  delete(name: "Delete"),
-  edit(name: "Edit");
+  markAsDone(name: "Done | UnDone"),
+  edit(name: "Edit"),
+  delete(name: "Delete");
+
 
   final String name;
 

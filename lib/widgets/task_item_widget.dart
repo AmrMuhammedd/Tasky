@@ -10,11 +10,13 @@ class TaskItemWidget extends StatelessWidget {
   const TaskItemWidget({
     super.key,
     required this.model,
-    required this.onChange,
+    required this.onChange,  required this.onDelete,
   });
 
   final TaskModel model;
   final Function(bool?) onChange;
+  final Function(int) onDelete;
+
 
   @override
   Widget build(BuildContext context) {
@@ -90,11 +92,12 @@ class TaskItemWidget extends StatelessWidget {
             onSelected: (value) {
               switch (value) {
                 case TaskItemActionsEnum.delete:
-                  print(value);
+                  onDelete(model.id);
                 case TaskItemActionsEnum.edit:
                   print(value);
                 case TaskItemActionsEnum.markAsDone:
-                  print(value);
+                  onChange(!model.isDone);
+               //   model.isDone ?onChange(false):onChange(true);
               }
             },
             icon: Icon(

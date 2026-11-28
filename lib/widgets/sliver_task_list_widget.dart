@@ -12,11 +12,13 @@ class SliverTaskListWidget extends StatelessWidget {
     super.key,
     required this.tasks,
     required this.onTap,
-    this.emptyMassage,
+    this.emptyMassage, required this.onDelete,
   });
 
   final List<TaskModel> tasks;
   final Function(bool?, int) onTap;
+  final Function( int) onDelete;
+
   final String? emptyMassage;
 
   @override
@@ -48,7 +50,7 @@ class SliverTaskListWidget extends StatelessWidget {
                     model: tasks[index],
                     onChange: (value)  {
                       onTap(value, index);
-                    },
+                    }, onDelete: (int id) { onDelete(id); },
                   ),
                 );
               },

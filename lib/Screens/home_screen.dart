@@ -74,6 +74,18 @@ class _HomeScreenState extends State<HomeScreen> {
     await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
   }
 
+  _deleteTask(int? id) async {
+    if (id == null) return;
+    setState(() {
+      tasks.removeWhere((task) => task.id == id);
+      _calcPercentage();
+    });
+
+    /// TODO : make shared method
+    final updatedTask = tasks.map((element) => element.tojson()).toList();
+    await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
+  }
+
   _calcPercentage() {
     numberOfDone = tasks.where((e) => e.isDone).length;
     numberOfTasks = tasks.length;
@@ -81,10 +93,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadusername() async {
-  /*  final pref = await SharedPreferences.getInstance();
+    /*  final pref = await SharedPreferences.getInstance();
     username = pref.getString("username");*/
-    username =await PreferencesManager().getString("username");
-
+    username = await PreferencesManager().getString("username");
 
     setState(() {});
   }
@@ -112,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }
           },
           icon: Icon(Icons.add),
-          label: Text("Add New Task"/*,style: TextStyle(fontSize: 14),*/),
+          label: Text("Add New Task" /*,style: TextStyle(fontSize: 14),*/),
         ),
       ),
       body: Padding(
@@ -142,8 +153,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           Text(
                             "One task at a time.One step closer.",
-                            style:  Theme.of(context).textTheme.titleSmall,
-                          )
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
                         ],
                       ),
                     ],
@@ -151,19 +162,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 16),
                   Text(
                     "Yuhuu ,Your work Is",
-                   style:Theme.of(context).textTheme.displayLarge
+                    style: Theme.of(context).textTheme.displayLarge,
                   ),
                   Row(
                     children: [
                       Text(
                         "almost done ! ",
-                          style:Theme.of(context).textTheme.displayLarge
+                        style: Theme.of(context).textTheme.displayLarge,
                       ),
                       CustomSvgPicture.withoutColor(
                         path: "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
-
                       ),
-
                     ],
                   ),
                   SizedBox(height: 16),
@@ -176,7 +185,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 8),
 
                   HighPriorityTasksWidget(
-
                     tasks: tasks,
                     refresh: _loadtasks,
                     onTap: (value, index) async {
@@ -187,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 24),
                   Text(
                     "My Tasks",
-                    style:Theme.of(context).textTheme.labelSmall
+                    style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ],
               ),
@@ -207,6 +215,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       _calcPercentage();
                     },
                     emptyMassage: "No Data",
+                    onDelete: (id) {
+                      _deleteTask(id);
+                    },
                   ),
           ],
         ),

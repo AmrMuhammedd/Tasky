@@ -26,6 +26,26 @@ class _TasksScreenState extends State<TasksScreen> {
 
     _loadtasks();
   }
+  _deleteTask(int? id) async {
+    List<TaskModel>tasks=[];
+    if (id == null) return;
+    final taskJson = await PreferencesManager().getString('tasks');
+
+    if (taskJson != null) {
+      final decoded = jsonDecode(taskJson) as List<dynamic>;
+      tasks = decoded.map((element) => TaskModel.fromjson(element)).toList();
+      tasks.removeWhere((task) => task.id == id);
+
+      setState(() {
+        toDoTasks.removeWhere((task) => task.id == id);
+      });
+
+      /// TODO : make shared method
+      final updatedTask = tasks.map((element) => element.tojson())
+          .toList();
+      await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
+    }
+  }
 
   void _loadtasks() async {
     setState(() {
@@ -114,6 +134,9 @@ class _TasksScreenState extends State<TasksScreen> {
                       // _loadtasks();
                     },
                     emptyMassage: "No Task Found",
+                    onDelete: (int id) {
+                      _deleteTask(id);
+                    },
                   ),
           ),
         ),
