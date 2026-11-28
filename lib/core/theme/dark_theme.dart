@@ -47,6 +47,12 @@ ThemeData darkTheme = ThemeData(
     /*
        TextStyle(fontSize: 14,fontWeight: FontWeight.w500)*/
   ),
+    textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor:WidgetStateProperty.all( Color(0XFFFFFCFC)),
+
+        )
+    ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: Color(0xff15B86C),

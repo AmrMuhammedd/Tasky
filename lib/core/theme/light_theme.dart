@@ -58,6 +58,12 @@ ThemeData lightTheme = ThemeData(
       // fixedSize: Size(double.infinity, 50),
     ),
   ),
+  textButtonTheme: TextButtonThemeData(
+    style: ButtonStyle(
+      foregroundColor:WidgetStateProperty.all( Colors.black),
+
+    )
+  ),
   textTheme: TextTheme(
     labelSmall: TextStyle(
       color: Color(0XFF161F1B),

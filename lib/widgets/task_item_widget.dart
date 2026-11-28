@@ -10,13 +10,13 @@ class TaskItemWidget extends StatelessWidget {
   const TaskItemWidget({
     super.key,
     required this.model,
-    required this.onChange,  required this.onDelete,
+    required this.onChange,
+    required this.onDelete,
   });
 
   final TaskModel model;
   final Function(bool?) onChange;
   final Function(int) onDelete;
-
 
   @override
   Widget build(BuildContext context) {
@@ -92,12 +92,41 @@ class TaskItemWidget extends StatelessWidget {
             onSelected: (value) {
               switch (value) {
                 case TaskItemActionsEnum.delete:
-                  onDelete(model.id);
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: Text("Delete Task"),
+                        content: Text(
+                          "Are you sure you wanna to delete this task?",
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text("Cancel"),
+                          ),
+                          TextButton(
+                            style: TextButton.styleFrom(
+                              foregroundColor:Colors.red,
+                            ),
+                            onPressed: () {
+                              onDelete(model.id);
+                              Navigator.pop(context);
+                            },
+                            child: Text("Delete",),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                // onDelete(model.id);
                 case TaskItemActionsEnum.edit:
                   print(value);
                 case TaskItemActionsEnum.markAsDone:
                   onChange(!model.isDone);
-               //   model.isDone ?onChange(false):onChange(true);
+                //   model.isDone ?onChange(false):onChange(true);
               }
             },
             icon: Icon(
