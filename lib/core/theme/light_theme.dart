@@ -161,5 +161,20 @@ ThemeData lightTheme = ThemeData(
       selectedItemColor: Color(0XFF14A662),
     ),
   splashFactory: NoSplash.splashFactory,
+    popupMenuTheme: PopupMenuThemeData(
+        color: Color(0XFFF6F7F9),
+        shape: RoundedRectangleBorder(
+          //  side: BorderSide(color:Color(0XFF15B86C),width: 1 ),
+            borderRadius: BorderRadiusGeometry.circular(16)),
+        elevation: 10,
+        shadowColor:Color(0XFF15B86C),
+        labelTextStyle:WidgetStatePropertyAll(
+            TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w400,
+              color: Colors.black
+            )
+        )
+    )
   // colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );

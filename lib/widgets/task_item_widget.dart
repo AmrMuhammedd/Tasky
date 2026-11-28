@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:to_do_app/Models/task_model.dart';
+import 'package:to_do_app/core/enums/task_item_actions_enum.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 
 import '../core/widgets/custom_check_box.dart';
@@ -85,14 +86,29 @@ class TaskItemWidget extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            onPressed: () {},
+          PopupMenuButton<TaskItemActionsEnum>(
+            onSelected: (value) {
+              switch (value) {
+                case TaskItemActionsEnum.delete:
+                  print(value);
+                case TaskItemActionsEnum.edit:
+                  print(value);
+                case TaskItemActionsEnum.markAsDone:
+                  print(value);
+              }
+            },
             icon: Icon(
               Icons.more_vert,
               color: ThemeController.isDark()
                   ? (model.isDone ? Color(0XFFA0A0A0) : Color(0XFFC6C6C6))
                   : (model.isDone ? Color(0XFF6A6A6A) : Color(0XFF3A4640)),
             ),
+            itemBuilder: (context) => TaskItemActionsEnum.values.map((e) {
+              return PopupMenuItem<TaskItemActionsEnum>(
+                value: e,
+                child: Text(e.name),
+              );
+            }).toList(),
           ),
         ],
       ),

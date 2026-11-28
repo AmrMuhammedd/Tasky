@@ -153,6 +153,20 @@ ThemeData darkTheme = ThemeData(
     selectedItemColor: Color(0XFF15B86C),
   ),
   splashFactory: NoSplash.splashFactory,
+  popupMenuTheme: PopupMenuThemeData(
+    color: Color(0XFF181818),
+    shape: RoundedRectangleBorder(
+        side: BorderSide(color:Color(0XFF15B86C),width: 1 ),
+        borderRadius: BorderRadiusGeometry.circular(16)),
+    elevation: 10,
+    shadowColor:Color(0XFF15B86C),
+    labelTextStyle:WidgetStatePropertyAll(
+        TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w400
+        )
+    )
+  )
 
   //  colorScheme: .fromSeed(seedColor: Colors.deepPurple),
 );
