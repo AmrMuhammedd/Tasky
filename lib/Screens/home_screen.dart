@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/cupertino.dart';
@@ -26,6 +27,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String? username = "user";
+  String ? userImagePath;
   List<TaskModel> tasks = [];
   bool isLoading = true;
   int numberOfDone = 0;
@@ -95,7 +97,11 @@ class _HomeScreenState extends State<HomeScreen> {
   void _loadusername() async {
     /*  final pref = await SharedPreferences.getInstance();
     username = pref.getString("username");*/
+
+
     username = await PreferencesManager().getString("username");
+    userImagePath = await PreferencesManager().getString("user_image");
+
 
     setState(() {});
   }
@@ -138,9 +144,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   Row(
                     children: [
                       CircleAvatar(
-                        backgroundImage: AssetImage(
+
+                        backgroundImage:
+                userImagePath==null?
+                        AssetImage(
                           "assets/images/person2.png",
-                        ),
+                        ):FileImage(File(userImagePath!)),
                       ),
                       SizedBox(width: 8),
                       Column(
