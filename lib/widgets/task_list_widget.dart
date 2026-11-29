@@ -13,11 +13,13 @@ class TaskListWidget extends StatelessWidget {
     required this.tasks,
     required this.onTap,
       this.emptyMassage, required this.onDelete,
+    required this.onEdit
   });
 
   final List<TaskModel> tasks;
   final Function(bool?, int) onTap;
   final Function( int) onDelete;
+  final Function onEdit;
 
   final String? emptyMassage;
 
@@ -40,7 +42,7 @@ class TaskListWidget extends StatelessWidget {
                   model: tasks[index],
                   onChange: (value)  {
                     onTap(value, index);
-                  }, onDelete: (int id) {onDelete(id);  },
+                  }, onDelete: (int id) {onDelete(id);  }, onEdit:()=>onEdit(),
                 ),
               );
             },

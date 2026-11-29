@@ -81,11 +81,7 @@ class _AddTaskState extends State<AddTask> {
                           children: [
                             Text(
                               "High Priority",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xFFFFFCFC),
-                              ),
+                              style:Theme.of(context).textTheme.titleMedium
                             ),
                             Switch(
                               //   activeTrackColor: Color(0xFF15B86C),

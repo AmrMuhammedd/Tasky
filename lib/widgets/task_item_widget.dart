@@ -1,10 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:to_do_app/Models/task_model.dart';
 import 'package:to_do_app/core/enums/task_item_actions_enum.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 
+import '../core/services/preferences_manager.dart';
 import '../core/widgets/custom_check_box.dart';
+import '../core/widgets/cutom_text_form_feild_screen.dart';
 
 class TaskItemWidget extends StatelessWidget {
   const TaskItemWidget({
@@ -12,11 +16,13 @@ class TaskItemWidget extends StatelessWidget {
     required this.model,
     required this.onChange,
     required this.onDelete,
+    required this.onEdit,
   });
 
   final TaskModel model;
   final Function(bool?) onChange;
   final Function(int) onDelete;
+  final Function onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -89,41 +95,15 @@ class TaskItemWidget extends StatelessWidget {
             ),
           ),
           PopupMenuButton<TaskItemActionsEnum>(
-            onSelected: (value) {
+            onSelected: (value) async {
               switch (value) {
                 case TaskItemActionsEnum.delete:
-                  showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return AlertDialog(
-                        title: Text("Delete Task"),
-                        content: Text(
-                          "Are you sure you wanna to delete this task?",
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text("Cancel"),
-                          ),
-                          TextButton(
-                            style: TextButton.styleFrom(
-                              foregroundColor:Colors.red,
-                            ),
-                            onPressed: () {
-                              onDelete(model.id);
-                              Navigator.pop(context);
-                            },
-                            child: Text("Delete",),
-                          ),
-                        ],
-                      );
-                    },
-                  );
+                  return _showAlertDialog(context);
                 // onDelete(model.id);
                 case TaskItemActionsEnum.edit:
-                  print(value);
+                  final result = await _showButtomSheet(context, model);
+                  if (result==true) onEdit();
+
                 case TaskItemActionsEnum.markAsDone:
                   onChange(!model.isDone);
                 //   model.isDone ?onChange(false):onChange(true);
@@ -144,6 +124,164 @@ class TaskItemWidget extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  _showAlertDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Delete Task"),
+          content: Text("Are you sure you wanna to delete this task?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text("Cancel"),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              onPressed: () {
+                onDelete(model.id);
+                Navigator.pop(context);
+              },
+              child: Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<bool?> _showButtomSheet(BuildContext context, TaskModel model) {
+    TextEditingController taskDescriptionController = TextEditingController(
+      text: model.taskDescription,
+    );
+    TextEditingController taskNameController = TextEditingController(
+      text: model.taskName,
+    );
+
+    GlobalKey<FormState> key = GlobalKey<FormState>();
+    bool isHighPriority = model.isHighPriority;
+    return showModalBottomSheet<bool>(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder:
+              (BuildContext context, void Function(void Function()) setState) {
+                return Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Form(
+                    key: key,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+
+                              children: [
+                                SizedBox(height: 30,),
+                                CutomTextFormFeildScreen(
+                                  title: "Task Name",
+                                  taskDescriptionController: taskNameController,
+                                  hintText: "Finish UI design for login screen",
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return "Write the task name";
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                SizedBox(height: 20),
+
+                                //  SizedBox(height: 8),
+                                CutomTextFormFeildScreen(
+                                  title: "Task Description",
+                                  taskDescriptionController:
+                                      taskDescriptionController,
+                                  maxLines: 5,
+                                  hintText: "Finish onboarding UI and hand off to devs by Thursday.",
+                                ),
+
+                                SizedBox(height: 20),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "High Priority",
+                                      style: Theme.of(context).textTheme.titleMedium
+                                    ),
+                                    Switch(
+                                      //   activeTrackColor: Color(0xFF15B86C),
+                                      value: isHighPriority,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          isHighPriority = value;
+                                        });
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        //  Spacer(),
+                        ElevatedButton.icon(
+                          icon: Icon(Icons.edit),
+                          onPressed: () async {
+                            //  print("Button Pressed");
+
+                            if (key.currentState?.validate() ?? false) {
+                              final taskJson = await PreferencesManager()
+                                  .getString('tasks');
+
+                              List<dynamic> listsOfTasks = [];
+                              if (taskJson != null) {
+                                listsOfTasks = jsonDecode(taskJson);
+                              }
+                              TaskModel newModel = TaskModel(
+                                id: model.id,
+                                taskName: taskNameController.text,
+                                taskDescription: taskDescriptionController.text,
+                                isHighPriority: isHighPriority,
+                                isDone: model.isDone,
+                              );
+                              final item = listsOfTasks.firstWhere(
+                                (e) => e['id'] == model.id,
+                              );
+                              final int index = listsOfTasks.indexOf(item);
+                              listsOfTasks[index] = newModel.tojson();
+
+                              String tasksEncoded = jsonEncode(listsOfTasks);
+
+                              await PreferencesManager().setString(
+                                'tasks',
+                                tasksEncoded,
+                              );
+                              Navigator.of(context).pop(true);
+                            } else {
+                              //  print("Validation Failed");
+                            }
+                          },
+                          label: Text(
+                            "Edit Task",
+                            //  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+        );
+      },
     );
   }
 }

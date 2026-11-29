@@ -140,6 +140,8 @@ class _CompletedTasksScreenState extends State<CompletedTasksScreen> {
                     emptyMassage: "No Task Found",
                     onDelete: (int id) {
                       _deleteTask(id);
+                    }, onEdit: () {
+                      _loadtasks();
                     },
                   ),
           ),

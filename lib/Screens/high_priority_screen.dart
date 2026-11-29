@@ -109,6 +109,8 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
                 emptyMassage: "No Task Found",
                 onDelete: (int id) {
                   _deleteTask(id);
+                }, onEdit: () {
+                  _loadtasks();
                 },
               ),
       ),

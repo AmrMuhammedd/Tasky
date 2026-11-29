@@ -217,6 +217,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     emptyMassage: "No Data",
                     onDelete: (id) {
                       _deleteTask(id);
+                    }, onEdit: () {
+                      _loadtasks();
                     },
                   ),
           ],
