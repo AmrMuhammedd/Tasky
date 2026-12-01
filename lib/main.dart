@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:to_do_app/Screens/main_screen.dart';
-import 'package:to_do_app/Screens/welcome_screen.dart';
+import 'package:to_do_app/features/navigation/main_screen.dart';
+import 'package:to_do_app/features/welcome/welcome_screen.dart';
 import 'package:to_do_app/core/theme/dark_theme.dart';
 import 'package:to_do_app/core/theme/light_theme.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 
-import 'Screens/home_screen.dart';
+import 'features/home/home_screen.dart';
 import 'core/services/preferences_manager.dart';
 
 /*ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.dark);*/

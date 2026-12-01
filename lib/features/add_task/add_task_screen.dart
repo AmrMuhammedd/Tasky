@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 
 import 'package:to_do_app/Models/task_model.dart';
 
-import '../core/services/preferences_manager.dart';
-import '../core/widgets/cutom_text_form_feild_screen.dart';
+import '../../core/services/preferences_manager.dart';
+import '../../core/widgets/cutom_text_form_feild_screen.dart';
 
 class AddTask extends StatefulWidget {
   AddTask({super.key});

@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import 'package:to_do_app/Models/task_model.dart';
-import 'package:to_do_app/widgets/task_item_widget.dart';
+import 'package:to_do_app/core/components/task_item_widget.dart';
 
-import '../core/widgets/custom_check_box.dart';
+import '../../../core/widgets/custom_check_box.dart';
 
 class SliverTaskListWidget extends StatelessWidget {
   const SliverTaskListWidget({

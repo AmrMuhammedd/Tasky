@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 
-import '../Models/task_model.dart';
-import '../core/services/preferences_manager.dart';
-import '../core/widgets/cutom_text_form_feild_screen.dart';
+import '../../Models/task_model.dart';
+import '../../core/services/preferences_manager.dart';
+import '../../core/widgets/cutom_text_form_feild_screen.dart';
 
 class UserDetailsScreen extends StatefulWidget {
   const UserDetailsScreen({

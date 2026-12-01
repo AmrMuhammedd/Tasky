@@ -2,12 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:to_do_app/Screens/home_screen.dart';
-import 'package:to_do_app/Screens/main_screen.dart';
+import 'package:to_do_app/features/home/home_screen.dart';
+import 'package:to_do_app/features/navigation/main_screen.dart';
 import 'package:to_do_app/core/widgets/custom_svg_picture.dart';
 
-import '../core/services/preferences_manager.dart';
-import '../core/widgets/cutom_text_form_feild_screen.dart';
+import '../../core/services/preferences_manager.dart';
+import '../../core/widgets/cutom_text_form_feild_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
   WelcomeScreen({super.key});

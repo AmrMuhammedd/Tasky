@@ -6,9 +6,9 @@ import 'package:to_do_app/Models/task_model.dart';
 import 'package:to_do_app/core/enums/task_item_actions_enum.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 
-import '../core/services/preferences_manager.dart';
-import '../core/widgets/custom_check_box.dart';
-import '../core/widgets/cutom_text_form_feild_screen.dart';
+import '../services/preferences_manager.dart';
+import '../widgets/custom_check_box.dart';
+import '../widgets/cutom_text_form_feild_screen.dart';
 
 class TaskItemWidget extends StatelessWidget {
   const TaskItemWidget({

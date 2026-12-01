@@ -5,13 +5,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:to_do_app/Screens/user_details_screen.dart';
-import 'package:to_do_app/Screens/welcome_screen.dart';
+import 'package:to_do_app/features/profile/user_details_screen.dart';
+import 'package:to_do_app/features/welcome/welcome_screen.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 import 'package:to_do_app/core/widgets/custom_svg_picture.dart';
 import 'package:to_do_app/main.dart';
 
-import '../core/services/preferences_manager.dart';
+import '../../core/services/preferences_manager.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});

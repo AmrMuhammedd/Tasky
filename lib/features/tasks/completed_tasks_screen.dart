@@ -2,20 +2,19 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-import 'package:to_do_app/widgets/task_list_widget.dart';
+import '../../Models/task_model.dart';
+import '../../core/services/preferences_manager.dart';
+import '../../core/components/task_list_widget.dart';
 
-import '../Models/task_model.dart';
-import '../core/services/preferences_manager.dart';
-
-class TasksScreen extends StatefulWidget {
-  const TasksScreen({super.key});
+class CompletedTasksScreen extends StatefulWidget {
+  const CompletedTasksScreen({super.key});
 
   @override
-  State<TasksScreen> createState() => _TasksScreenState();
+  State<CompletedTasksScreen> createState() => _CompletedTasksScreenState();
 }
 
-class _TasksScreenState extends State<TasksScreen> {
-  List<TaskModel> toDoTasks = [];
+class _CompletedTasksScreenState extends State<CompletedTasksScreen> {
+  List<TaskModel> completedTasks = [];
   bool isLoading = true;
 
   @override
@@ -26,8 +25,9 @@ class _TasksScreenState extends State<TasksScreen> {
 
     _loadtasks();
   }
+
   _deleteTask(int? id) async {
-    List<TaskModel>tasks=[];
+    List<TaskModel> tasks = [];
     if (id == null) return;
     final taskJson = await PreferencesManager().getString('tasks');
 
@@ -37,12 +37,11 @@ class _TasksScreenState extends State<TasksScreen> {
       tasks.removeWhere((task) => task.id == id);
 
       setState(() {
-        toDoTasks.removeWhere((task) => task.id == id);
+        completedTasks.removeWhere((task) => task.id == id);
       });
 
       /// TODO : make shared method
-      final updatedTask = tasks.map((element) => element.tojson())
-          .toList();
+      final updatedTask = tasks.map((element) => element.tojson()).toList();
       await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
     }
   }
@@ -55,15 +54,16 @@ class _TasksScreenState extends State<TasksScreen> {
     /* final pref = await SharedPreferences.getInstance();
 
     final taskJson = pref.getString("tasks");*/
+
     final taskJson = await PreferencesManager().getString('tasks');
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
 
       setState(() {
-        toDoTasks = decoded
+        completedTasks = decoded
             .map((element) => TaskModel.fromjson(element))
-            .where((element) => !element.isDone)
+            .where((element) => element.isDone)
             .toList();
       });
     }
@@ -80,7 +80,7 @@ class _TasksScreenState extends State<TasksScreen> {
         Padding(
           padding: EdgeInsetsGeometry.all(18),
           child: Text(
-            "To Do Tasks",
+            "Completed Tasks",
             style: Theme.of(context).textTheme.labelSmall,
           ),
         ),
@@ -90,17 +90,20 @@ class _TasksScreenState extends State<TasksScreen> {
             child: isLoading
                 ? Center(child: CircularProgressIndicator(color: Colors.white))
                 : TaskListWidget(
-                    tasks: toDoTasks,
+                    tasks: completedTasks,
                     onTap: (value, index) async {
                       setState(() {
-                        toDoTasks[index!].isDone = value ?? false;
+                        completedTasks[index!].isDone = value ?? false;
                       });
-                      /*  final pref = await SharedPreferences.getInstance();
 
-                      // final updatedTask = tasks
-                      //     .map((element) => element.tojson())
-                      //     .toList();
-                      final allData = pref.getString("tasks");*/
+                      final updatedTask = completedTasks
+                          .map((element) => element.tojson())
+                          .toList();
+                      /* final pref = await SharedPreferences.getInstance();
+
+                      final allData = await PreferencesManager().getString(
+                        'tasks',
+                      );*/
                       final allData = await PreferencesManager().getString(
                         'tasks',
                       );
@@ -111,18 +114,18 @@ class _TasksScreenState extends State<TasksScreen> {
                                 .map((element) => TaskModel.fromjson(element))
                                 .toList();
                         final newIndex = allDataList.indexWhere(
-                          (e) => e.id == toDoTasks[index ?? 0].id,
+                          (e) => e.id == completedTasks[index ?? 0].id,
                         );
-                        allDataList[newIndex] = toDoTasks[index];
+                        allDataList[newIndex] = completedTasks[index];
                         // pref.setString("tasks", jsonEncode(allDataList));
-                        /*await pref.setString(
+                        /* await pref.setString(
                           "tasks",
                           jsonEncode(
                             allDataList.map((e) => e.tojson()).toList(),
                           ),
                         );*/
                         await PreferencesManager().setString(
-                          "tasks",
+                          'tasks',
                           jsonEncode(
                             allDataList.map((e) => e.tojson()).toList(),
                           ),
@@ -130,6 +133,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
                         _loadtasks();
                       }
+
                       // pref.setString("tasks", jsonEncode(updatedTask));
                       // _loadtasks();
                     },

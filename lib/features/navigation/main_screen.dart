@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:to_do_app/Screens/completed_tasks_screen.dart';
-import 'package:to_do_app/Screens/home_screen.dart';
-import 'package:to_do_app/Screens/profile_screen.dart';
-import 'package:to_do_app/Screens/tasks_screen.dart';
+import 'package:to_do_app/features/tasks/completed_tasks_screen.dart';
+import 'package:to_do_app/features/home/home_screen.dart';
+import 'package:to_do_app/features/profile/profile_screen.dart';
+import 'package:to_do_app/features/tasks/tasks_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

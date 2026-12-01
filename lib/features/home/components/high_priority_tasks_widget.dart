@@ -2,11 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:to_do_app/Models/task_model.dart';
-import 'package:to_do_app/Screens/high_priority_screen.dart';
+import 'package:to_do_app/features/tasks/high_priority_screen.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 import 'package:to_do_app/core/widgets/custom_check_box.dart';
 
-import '../core/widgets/custom_svg_picture.dart';
+import '../../../core/widgets/custom_svg_picture.dart';
 
 class HighPriorityTasksWidget extends StatelessWidget {
   const HighPriorityTasksWidget({
