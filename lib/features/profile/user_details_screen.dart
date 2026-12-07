@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 
 
 import '../../Models/task_model.dart';
@@ -96,18 +97,9 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
                   onPressed: () async {
                     if (_key.currentState!.validate()) {
-                      /*  final pref = await SharedPreferences.getInstance();
 
-
-
-                      await pref.setString("username", userNameController.text);
-                      await pref.setString(
-                        "motivation_quote",
-                        motivationQuoteController.text,
-                      );
-*/
                       await PreferencesManager().setString(
-                        "username",
+                       StorageKey.userName,
                         userNameController.text,
                       );
 

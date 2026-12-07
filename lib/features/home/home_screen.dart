@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:to_do_app/Models/task_model.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 import 'package:to_do_app/features/add_task/add_task_screen.dart';
 import 'package:to_do_app/features/home/components/achieved_tasks_widget.dart';
 import 'package:to_do_app/features/home/components/high_priority_tasks_widget.dart';
@@ -95,11 +96,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadusername() async {
-    /*  final pref = await SharedPreferences.getInstance();
-    username = pref.getString("username");*/
 
 
-    username = await PreferencesManager().getString("username");
+    username = await PreferencesManager().getString(StorageKey.userName);
     userImagePath = await PreferencesManager().getString("user_image");
 
 

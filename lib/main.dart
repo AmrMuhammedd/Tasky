@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 import 'package:to_do_app/features/navigation/main_screen.dart';
 import 'package:to_do_app/features/welcome/welcome_screen.dart';
 import 'package:to_do_app/core/theme/dark_theme.dart';
@@ -14,7 +15,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PreferencesManager().init();
   ThemeController().init();
-  String? username = PreferencesManager().getString("username");
+  String? username = PreferencesManager().getString(StorageKey.userName);
 
   runApp(MyApp(username: username));
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 
 import 'package:to_do_app/features/profile/user_details_screen.dart';
 import 'package:to_do_app/features/welcome/welcome_screen.dart';
@@ -180,7 +181,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onTap: () async {
                     /// TODO : Logout
                     //  ..0final pref = await SharedPreferences.getInstance();
-                    PreferencesManager().remove("username");
+                    PreferencesManager().remove(StorageKey.userName);
                     PreferencesManager().remove("motivation_quote");
                     PreferencesManager().remove("tasks");
 

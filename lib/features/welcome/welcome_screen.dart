@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 
 import 'package:to_do_app/features/home/home_screen.dart';
 import 'package:to_do_app/features/navigation/main_screen.dart';
@@ -60,9 +61,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     ),
                     CustomSvgPicture.withoutColor(
                       path: "assets/images/waving-hand-medium-light-skin-tone-svgrepo-com 1.svg",
-
                     ),
-
                   ],
                 ),
                 Text(
@@ -107,7 +106,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             //.trim() y3ny yshel ay space mwgood 3shan lw el user kateeb space only
                             //  controller.clear(); //بيمسح الي مكتوب
                             await PreferencesManager().setString(
-                              'username',
+                              StorageKey.userName,
                               controller.value.text,
                             );
 
