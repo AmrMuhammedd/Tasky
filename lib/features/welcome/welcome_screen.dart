@@ -100,7 +100,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       SizedBox(height: 24),
                       ElevatedButton(
                         onPressed: () async {
-                          print(controller.text);
+                         // print(controller.text);
                           _key.currentState?.validate();
                           if (controller.text.trim().isNotEmpty) {
                             //.trim() y3ny yshel ay space mwgood 3shan lw el user kateeb space only
