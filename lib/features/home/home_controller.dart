@@ -23,6 +23,7 @@ class HomeController with ChangeNotifier {
   void init() {
     loadUserData();
     loadtasks();
+    calcPercentage();
     notifyListeners();
   }
 
@@ -64,6 +65,7 @@ class HomeController with ChangeNotifier {
       StorageKey.tasks,
       jsonEncode(updatedTask),
     );
+    calcPercentage();
     notifyListeners();
   }
 
