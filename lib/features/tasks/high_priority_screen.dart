@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../Models/task_model.dart';
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
 import '../../core/components/task_list_widget.dart';
 
@@ -30,7 +31,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
   _deleteTask(int? id) async {
     List<TaskModel>tasks=[];
     if (id == null) return;
-    final taskJson = await PreferencesManager().getString('tasks');
+    final taskJson = await PreferencesManager().getString(StorageKey.tasks);
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -44,7 +45,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
       /// TODO : make shared method
       final updatedTask = tasks.map((element) => element.tojson())
           .toList();
-      await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
+      await PreferencesManager().setString(StorageKey.tasks, jsonEncode(updatedTask));
     }
   }
 
@@ -53,7 +54,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
       isLoading = true;
     });
 
-    final taskJson = await PreferencesManager().getString('tasks');
+    final taskJson = await PreferencesManager().getString(StorageKey.tasks);
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -87,7 +88,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
                     HighPriorityTasks[index!].isDone = value ?? false;
                   });
 
-                  final allData = await PreferencesManager().getString('tasks');
+                  final allData = await PreferencesManager().getString(StorageKey.tasks);
 
                   if (allData != null) {
                     List<TaskModel> allDataList = (jsonDecode(allData) as List)
@@ -99,7 +100,7 @@ class _HighPriorityScreenState extends State<HighPriorityScreen> {
                     allDataList[newIndex] = HighPriorityTasks[index];
 
                     await PreferencesManager().setString(
-                      'tasks',
+                      StorageKey.tasks,
                       jsonEncode(allDataList.map((e) => e.tojson()).toList()),
                     );
 

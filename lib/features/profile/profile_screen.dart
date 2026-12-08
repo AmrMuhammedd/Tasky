@@ -40,11 +40,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     // final pref = await SharedPreferences.getInstance();
 
     setState(() {
-      username = PreferencesManager().getString('username');
-      userImagePath = PreferencesManager().getString('user_image');
+      username = PreferencesManager().getString(StorageKey.userName);
+      userImagePath = PreferencesManager().getString(StorageKey.userImage);
 
       motivationQuote =
-          PreferencesManager().getString('motivation_quote') ??
+          PreferencesManager().getString(StorageKey.motivationQuote) ??
           "One task at a time. One step closer.";
 
       isLoading = false;
@@ -182,8 +182,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     /// TODO : Logout
                     //  ..0final pref = await SharedPreferences.getInstance();
                     PreferencesManager().remove(StorageKey.userName);
-                    PreferencesManager().remove("motivation_quote");
-                    PreferencesManager().remove("tasks");
+                    PreferencesManager().remove(StorageKey.motivationQuote);
+                    PreferencesManager().remove(StorageKey.tasks);
 
                     Navigator.pushAndRemoveUntil(
                       context,
@@ -210,7 +210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _saveImage(XFile file) async {
     final appDir = await getApplicationDocumentsDirectory();
   final newFile=  await File(file.path).copy("${appDir.path}/${file.name}");
-  PreferencesManager().setString("user_image", newFile.path);
+  PreferencesManager().setString(StorageKey.userImage, newFile.path);
   }
 }
 

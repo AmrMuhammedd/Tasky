@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:to_do_app/core/components/task_list_widget.dart';
 
 import '../../Models/task_model.dart';
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
 
 class TasksScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _TasksScreenState extends State<TasksScreen> {
   _deleteTask(int? id) async {
     List<TaskModel>tasks=[];
     if (id == null) return;
-    final taskJson = await PreferencesManager().getString('tasks');
+    final taskJson = await PreferencesManager().getString(StorageKey.tasks);
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -43,7 +44,7 @@ class _TasksScreenState extends State<TasksScreen> {
       /// TODO : make shared method
       final updatedTask = tasks.map((element) => element.tojson())
           .toList();
-      await PreferencesManager().setString("tasks", jsonEncode(updatedTask));
+      await PreferencesManager().setString(StorageKey.tasks, jsonEncode(updatedTask));
     }
   }
 
@@ -51,11 +52,8 @@ class _TasksScreenState extends State<TasksScreen> {
     setState(() {
       isLoading = true;
     });
-    // await Future.delayed(Duration(seconds: 3));
-    /* final pref = await SharedPreferences.getInstance();
 
-    final taskJson = pref.getString("tasks");*/
-    final taskJson = await PreferencesManager().getString('tasks');
+    final taskJson = await PreferencesManager().getString(StorageKey.tasks);
 
     if (taskJson != null) {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
@@ -95,14 +93,9 @@ class _TasksScreenState extends State<TasksScreen> {
                       setState(() {
                         toDoTasks[index!].isDone = value ?? false;
                       });
-                      /*  final pref = await SharedPreferences.getInstance();
 
-                      // final updatedTask = tasks
-                      //     .map((element) => element.tojson())
-                      //     .toList();
-                      final allData = pref.getString("tasks");*/
                       final allData = await PreferencesManager().getString(
-                        'tasks',
+                        StorageKey.tasks,
                       );
 
                       if (allData != null) {
@@ -114,15 +107,9 @@ class _TasksScreenState extends State<TasksScreen> {
                           (e) => e.id == toDoTasks[index ?? 0].id,
                         );
                         allDataList[newIndex] = toDoTasks[index];
-                        // pref.setString("tasks", jsonEncode(allDataList));
-                        /*await pref.setString(
-                          "tasks",
-                          jsonEncode(
-                            allDataList.map((e) => e.tojson()).toList(),
-                          ),
-                        );*/
+
                         await PreferencesManager().setString(
-                          "tasks",
+                          StorageKey.tasks,
                           jsonEncode(
                             allDataList.map((e) => e.tojson()).toList(),
                           ),
@@ -130,8 +117,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
                         _loadtasks();
                       }
-                      // pref.setString("tasks", jsonEncode(updatedTask));
-                      // _loadtasks();
+
                     },
                     emptyMassage: "No Task Found",
                     onDelete: (int id) {

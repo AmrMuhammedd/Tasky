@@ -104,7 +104,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                       );
 
                       await PreferencesManager().setString(
-                        "motivation_quote",
+                        StorageKey.motivationQuote,
                         motivationQuoteController.text,
                       );
 

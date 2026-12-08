@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'package:to_do_app/Models/task_model.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 
 import '../../core/services/preferences_manager.dart';
 import '../../core/widgets/cutom_text_form_feild_screen.dart';
@@ -120,11 +121,9 @@ class _AddTaskState extends State<AddTask> {
                         isDone: false,
                       );
 
-                      // final pref = await SharedPreferences.getInstance();
-                      //
-                      // final taskJson = pref.getString("tasks");
+
                       final taskJson = await PreferencesManager().getString(
-                        'tasks',
+                        StorageKey.tasks,
                       );
 
                       List<dynamic> listsOfTasks = [];
@@ -135,9 +134,8 @@ class _AddTaskState extends State<AddTask> {
                       listsOfTasks.add(taskmodel.tojson());
                       String tasksEncoded = jsonEncode(listsOfTasks);
 
-                      // await pref.setString("tasks", tasksEncoded);
                       await PreferencesManager().setString(
-                        'tasks',
+                        StorageKey.tasks,
                         tasksEncoded,
                       );
 

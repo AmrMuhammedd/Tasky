@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:to_do_app/Models/task_model.dart';
+import 'package:to_do_app/core/constants/storage_key.dart';
 import 'package:to_do_app/core/enums/task_item_actions_enum.dart';
 import 'package:to_do_app/core/theme/theme_controller.dart';
 
@@ -240,7 +241,7 @@ class TaskItemWidget extends StatelessWidget {
 
                             if (key.currentState?.validate() ?? false) {
                               final taskJson = await PreferencesManager()
-                                  .getString('tasks');
+                                  .getString(StorageKey.tasks);
 
                               List<dynamic> listsOfTasks = [];
                               if (taskJson != null) {
@@ -262,7 +263,7 @@ class TaskItemWidget extends StatelessWidget {
                               String tasksEncoded = jsonEncode(listsOfTasks);
 
                               await PreferencesManager().setString(
-                                'tasks',
+                                StorageKey.tasks,
                                 tasksEncoded,
                               );
                               Navigator.of(context).pop(true);
