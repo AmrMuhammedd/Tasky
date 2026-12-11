@@ -9,27 +9,20 @@ import 'package:to_do_app/core/theme/theme_controller.dart';
 import 'package:to_do_app/core/widgets/custom_check_box.dart';
 
 import '../../../core/widgets/custom_svg_picture.dart';
+import '../../tasks/controllers/tasks_controller.dart';
 
 class HighPriorityTasksWidget extends StatelessWidget {
   const HighPriorityTasksWidget({
     super.key,
-    //  required this.listOfHighPriority,
-/*    required this.onTap,
-   *//* required this.tasks,*//*
-    required this.refresh,*/
   });
 
-  // final List<TaskModel> listOfHighPriority;
-/*  final List<TaskModel> tasks;*/
 
-/*  final Function(bool?, int) onTap;
-  final Function refresh;*/
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<HomeController>(
+    return Consumer<TasksController>(
 
-      builder: (BuildContext context, HomeController controller, Widget? child) {
+      builder: (BuildContext context, TasksController controller, Widget? child) {
         final tasksList=controller.tasks;
         return Container(
           padding: EdgeInsets.all(16),
@@ -70,7 +63,7 @@ class HighPriorityTasksWidget extends StatelessWidget {
                               final index = tasksList.indexWhere(
                                     (e) => e.id == task.id,
                               );
-                              controller.doneTask(index, value);
+                              controller.doneTask(value, index);
                              // onTap(value, index);
                             },
                           ),
@@ -99,7 +92,7 @@ class HighPriorityTasksWidget extends StatelessWidget {
                       },
                     ),
                   );
-                  controller.loadtasks();
+                  controller.init();
                  // refresh();
                 },
                 child: Padding(

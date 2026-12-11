@@ -15,57 +15,52 @@ class TodoTasksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<TasksController>(
-      create: (_) => TasksController()..init(),
-      builder: (context, _) {
-        final controller = context.read<TasksController>();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsetsGeometry.all(18),
-              child: Text(
-                "To Do Tasks",
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
+    final controller = context.read<TasksController>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsGeometry.all(18),
+          child: Text(
+            "To Do Tasks",
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Consumer<TasksController>(
+              builder:
+                  (
+                  BuildContext context,
+                  TasksController value,
+                  Widget? child,
+                  ) {
+                return controller.isLoading
+                    ? Center(
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                  ),
+                )
+                    : TaskListWidget(
+                  tasks: /*toDoTasks*/ value.todoTasks,
+                  onTap: (value, index) {
+                    controller.doneTodoTask(value, index);
+                  },
+                  emptyMassage: "No Task Found",
+                  onDelete: (int id) {
+                    controller.deleteTask(id);
+                    // _deleteTask(id);
+                  },
+                  onEdit: () {
+                    controller.init();
+                  },
+                );
+              },
             ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Consumer<TasksController>(
-                  builder:
-                      (
-                        BuildContext context,
-                        TasksController value,
-                        Widget? child,
-                      ) {
-                        return controller.isLoading
-                            ? Center(
-                                child: CircularProgressIndicator(
-                                  color: Colors.white,
-                                ),
-                              )
-                            : TaskListWidget(
-                                tasks: /*toDoTasks*/ value.todoTasks,
-                                onTap: (value, index) {
-                                  controller.doneTask(value, index);
-                                },
-                                emptyMassage: "No Task Found",
-                                onDelete: (int id) {
-                                  controller.deleteTask(id);
-                                  // _deleteTask(id);
-                                },
-                                onEdit: () {
-                                  controller.init();
-                                },
-                              );
-                      },
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+          ),
+        ),
+      ],
     );
   }
 }

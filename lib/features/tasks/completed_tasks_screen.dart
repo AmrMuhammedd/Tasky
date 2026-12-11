@@ -36,32 +36,30 @@ class CompletedTasksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (BuildContext context) =>TasksController()..init(),
-      builder: (context, child) {
-        final controller=context.read<TasksController>();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsetsGeometry.all(18),
-              child: Text(
-                "Completed Tasks",
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child
-                    : Consumer<TasksController>(
-                      builder: (BuildContext context,TasksController value, Widget? child) { return  controller.isLoading
-                      ? Center(child: CircularProgressIndicator(color: Colors.white))
-                       : TaskListWidget(
-                        tasks:value.completeTasks,
-                        onTap: (value, index) async {
-                          controller.doneCompleteTask(value, index);
-                         /* setState(() {
+    final controller=context.read<TasksController>();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsGeometry.all(18),
+          child: Text(
+            "Completed Tasks",
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child
+                : Consumer<TasksController>(
+              builder: (BuildContext context,TasksController value, Widget? child) { return  controller.isLoading
+                  ? Center(child: CircularProgressIndicator(color: Colors.white))
+                  : TaskListWidget(
+                tasks:value.completeTasks,
+                onTap: (value, index) async {
+                  controller.doneCompleteTask(value, index);
+                  /* setState(() {
                             completedTasks[index!].isDone = value ?? false;
                           });
 
@@ -94,22 +92,19 @@ class CompletedTasksScreen extends StatelessWidget {
                           }
 
 */
-                        },
-                        emptyMassage: "No Task Found",
-                        onDelete: (int id) {
-                          value.deleteTask(id);
-                        }, onEdit: () {
-                        value.init();
-                      },
-                      );  },
+                },
+                emptyMassage: "No Task Found",
+                onDelete: (int id) {
+                  value.deleteTask(id);
+                }, onEdit: () {
+                value.init();
+              },
+              );  },
 
-                    ),
-              ),
             ),
-          ],
-        );
-      },
-
+          ),
+        ),
+      ],
     );
   }
 }

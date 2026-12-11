@@ -8,31 +8,21 @@ import 'package:to_do_app/core/components/task_item_widget.dart';
 import 'package:to_do_app/features/home/home_controller.dart';
 
 import '../../../core/widgets/custom_check_box.dart';
+import '../../tasks/controllers/tasks_controller.dart';
 
 class SliverTaskListWidget extends StatelessWidget {
   const SliverTaskListWidget({
     super.key,
-    /*
-    required this.tasks,
-*/
-    // required this.onTap,
-  /*  this.emptyMassage,*/
-    /* required this.onDelete,
-    required this.onEdit*/
+
   });
 
-  /*  final List<TaskModel> tasks;*/
-  /*  final Function(bool?, int) onTap;
-  final Function( int) onDelete;
-  final Function onEdit;*/
 
-/*  final String? emptyMassage;*/
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<HomeController>(
+    return Consumer<TasksController>(
       builder:
-          (BuildContext context, HomeController controller, Widget? child) {
+          (BuildContext context, TasksController controller, Widget? child) {
             final tasksList = controller.tasks;
             return controller.isLoading
                 ? SliverToBoxAdapter(
@@ -66,13 +56,13 @@ class SliverTaskListWidget extends StatelessWidget {
                             model: tasksList[index],
                             onChange: (value) {
                               /* onTap(value, index);*/
-                              controller.doneTask(index!, value);
+                              controller.doneTask(value,index! );
                             },
                             onDelete: (int id) {
                               /*onDelete(id);*/
                               controller.deleteTask(id);
                             },
-                            onEdit: () => /*onEdit()*/ controller.loadtasks(),
+                            onEdit: () => /*onEdit()*/ controller.init(),
                           ),
                         );
                       },

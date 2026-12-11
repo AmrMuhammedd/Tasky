@@ -15,6 +15,7 @@ import 'package:to_do_app/features/home/components/high_priority_tasks_widget.da
 import 'package:to_do_app/features/home/home_controller.dart';
 
 import '../../core/widgets/custom_svg_picture.dart';
+import '../tasks/controllers/tasks_controller.dart';
 import 'components/sliver_task_list_widget.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -44,7 +45,11 @@ class HomeScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (context) => AddTaskScreen()),
                   );
                   if (result! && result != null) {
-                    contextController.read<HomeController>().loadtasks();
+
+                    contextController.read<TasksController>().init();
+                    contextController.read<HomeController>().init();
+
+
                    // controller.loadtasks();
                   }
                 },

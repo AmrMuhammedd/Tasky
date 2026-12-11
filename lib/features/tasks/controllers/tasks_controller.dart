@@ -12,13 +12,16 @@ class TasksController extends ChangeNotifier {
   List<TaskModel> todoTasks = [];
   List<TaskModel> completeTasks = [];
   List<TaskModel> highPriorityTasks = [];
+  int numberOfDone = 0;
+  int numberOfTasks = 0;
+  double percentage = 0;
 
   void init() {
     _loadTasks();
   }
 
-  void _loadTasks() async {
-    isLoading = true;
+  /*void _loadTasks() async {
+   *//* isLoading = true;
     //  await Future.delayed(Duration(seconds: 1));
 
     final taskJson = await PreferencesManager().getString(StorageKey.tasks);
@@ -27,19 +30,37 @@ class TasksController extends ChangeNotifier {
       final decoded = jsonDecode(taskJson) as List<dynamic>;
 
       tasks = decoded.map((element) => TaskModel.fromjson(element)).toList();
-      todoTasks = tasks.where(((element) => !element.isDone)).toList();
-      completeTasks = tasks.where(((element) => element.isDone)).toList();
-      highPriorityTasks = tasks
-          .where((element) => element.isHighPriority)
-          .toList()
-          .reversed
-          .toList();
-      // calcPercentage();
+    _taskData();
+      calcPercentage();
     }
+    isLoading = false;
+    notifyListeners();*//*
+
+  }*/
+  Future<void> _loadTasks() async {
+    isLoading = true;
+    notifyListeners();
+
+    final taskJson = await PreferencesManager().getString(StorageKey.tasks);
+
+    if (taskJson != null) {
+      final decoded = jsonDecode(taskJson) as List<dynamic>;
+
+      tasks = decoded.map((element) => TaskModel.fromjson(element)).toList();
+    } else {
+      tasks = [];
+    }
+
+    _taskData();
+
+    numberOfDone = tasks.where((e) => e.isDone).length;
+    numberOfTasks = tasks.length;
+
+    percentage = numberOfTasks == 0 ? 0 : numberOfDone / numberOfTasks;
+
     isLoading = false;
     notifyListeners();
   }
-
   deleteTask(int? id) async {
     if (id == null) return;
 
@@ -54,14 +75,16 @@ class TasksController extends ChangeNotifier {
       StorageKey.tasks,
       jsonEncode(updatedTask),
     );
+    calcPercentage();
     notifyListeners();
   }
+
   void doneHighPriorityTask(bool? value, int? index) async {
     if (index == null) return;
     highPriorityTasks[index].isDone = value ?? false;
 
     final newIndex = tasks.indexWhere(
-          (e) => e.id == highPriorityTasks[index ?? 0].id,
+      (e) => e.id == highPriorityTasks[index ?? 0].id,
     );
     tasks[newIndex] = highPriorityTasks[index];
 
@@ -94,10 +117,10 @@ class TasksController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void doneTask(bool? value, int? index) async {
+  void doneTodoTask(bool? value, int? index) async {
     if (index == null) return;
     todoTasks[index].isDone = value ?? false;
-
+    calcPercentage();
     final newIndex = tasks.indexWhere((e) => e.id == todoTasks[index ?? 0].id);
     tasks[newIndex] = todoTasks[index];
 
@@ -109,5 +132,30 @@ class TasksController extends ChangeNotifier {
     _loadTasks();
 
     notifyListeners();
+  }
+
+  void doneTask(bool? value, int? index) async {
+    tasks[index!].isDone = value ?? false;
+    calcPercentage();
+    final updateTask = tasks.map((element) => element.tojson()).toList();
+    PreferencesManager().setString(StorageKey.tasks, jsonEncode(updateTask));
+    notifyListeners();
+  }
+
+  calcPercentage() {
+    numberOfDone = tasks.where((e) => e.isDone).length;
+    numberOfTasks = tasks.length;
+    percentage = numberOfTasks == 0 ? 0.0 : numberOfDone / numberOfTasks;
+    notifyListeners();
+  }
+
+  void _taskData() {
+    todoTasks = tasks.where(((element) => !element.isDone)).toList();
+    completeTasks = tasks.where(((element) => element.isDone)).toList();
+    highPriorityTasks = tasks
+        .where((element) => element.isHighPriority)
+        .toList()
+        .reversed
+        .toList();
   }
 }
